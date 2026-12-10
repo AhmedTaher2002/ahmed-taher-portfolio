@@ -661,6 +661,7 @@ wireForm();
 render(start);
 
 /* ---------- theme: light or dark, dark by default ---------- */
+var lampOn = true; /* declared before anything can read it */
 const themeBtns = Array.from(document.querySelectorAll('.theme button'));
 const sysLight = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
 const resolveTheme = (mode) => (mode === 'light' ? 'light' : 'dark');
@@ -679,20 +680,25 @@ function applyTheme(mode, save) {
   if (save) { try { localStorage.setItem('ds-theme', mode); } catch (e) {} }
   window.dispatchEvent(new CustomEvent('ds-theme', { detail: { light: r === 'light', mode } }));
 }
-let lampOn = true;
 applyTheme(themeMode, false);
 themeBtns.forEach((b) => b.addEventListener('click', () => { themeMode = b.dataset.mode; applyTheme(themeMode, true); }));
 /* the lamp has its own switch, independent of the theme */
 window.__setTheme = (mode) => { if (mode !== 'dark' && mode !== 'light') return; themeMode = mode; applyTheme(mode, true); };
 function syncLampBtn() {
+  const on = lampOn !== false;
   const hero = document.querySelector('.hero');
-  if (hero) hero.classList.toggle('lamp-off', !lampOn);
+  if (hero) hero.classList.toggle('lamp-off', !on);
   const b = document.getElementById('lamp-btn');
   if (!b) return;
-  b.setAttribute('aria-pressed', String(lampOn));
-  b.setAttribute('aria-label', lampOn ? 'Turn the lamp off' : 'Turn the lamp on');
+  b.setAttribute('aria-pressed', String(on));
+  b.setAttribute('aria-label', on ? 'Turn the lamp off' : 'Turn the lamp on');
 }
-window.__lampOn = () => lampOn;
+function toggleLamp() {
+  lampOn = !(lampOn !== false);
+  syncLampBtn();
+  window.dispatchEvent(new CustomEvent('ds-lamp', { detail: { on: lampOn } }));
+}
+window.__lampOn = () => lampOn !== false;
 window.__setLamp = (on) => {
   lampOn = !!on;
   syncLampBtn();
@@ -702,12 +708,17 @@ function wireLampBtn() {
   const b = document.getElementById('lamp-btn');
   if (!b || b.dataset.wired) return;
   b.dataset.wired = '1';
-  b.addEventListener('click', () => {
-    lampOn = !lampOn;
-    syncLampBtn();
-    window.dispatchEvent(new CustomEvent('ds-lamp', { detail: { on: lampOn } }));
-  });
+  b.addEventListener('click', toggleLamp);
+}
+/* on phones and reduced-motion browsers there is no live scene, only the still:
+   tapping the lamp in the still switches it too */
+function wireFallbackLamp() {
+  const fb = document.querySelector('.hero-fallback');
+  if (!fb || fb.dataset.wired) return;
+  fb.dataset.wired = '1';
+  fb.addEventListener('click', toggleLamp);
 }
 wireLampBtn();
+wireFallbackLamp();
 syncLampBtn();
 

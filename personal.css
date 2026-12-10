@@ -91,13 +91,6 @@ h1,h2,h3,.hero-name,.pbody h3,.svc h3,.step h3,.row-top h3{font-family:var(--dis
   position:relative;z-index:2;width:100%;max-width:var(--max);margin:0 auto;
   padding:0 24px 56px;display:grid;gap:22px;justify-items:start;
 }
-.hero-index{
-  display:inline-flex;align-items:center;gap:10px;
-  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.24em;
-  text-transform:uppercase;color:var(--muted);border:1px solid var(--line2);
-  border-radius:2px;padding:6px 11px;background:transparent;
-}
-.hero-index i{width:6px;height:6px;background:var(--accent);display:block}
 .hero-name{display:grid;gap:2px;margin:0;font-weight:700;letter-spacing:-.035em;line-height:.9}
 .hero-name .latin{
   display:block;text-transform:uppercase;font-size:clamp(2.7rem,9.6vw,7.4rem);
@@ -369,12 +362,17 @@ h1,h2,h3,.hero-name,.pbody h3,.svc h3,.step h3,.row-top h3{font-family:var(--dis
   transition:opacity 700ms ease;overflow:hidden;border-radius:2px;
 }
 .hero-fallback img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.hero-fallback .fb-l{display:none}
+.hero-fallback .fb-l,.hero-fallback .fb-d-off,.hero-fallback .fb-l-off{display:none}
 :root[data-theme="light"] .hero-fallback .fb-l{display:block}
 :root[data-theme="light"] .hero-fallback .fb-d{display:none}
+/* the lamp has its own still: off looks like off, not like a dimmed photo */
+.hero.lamp-off .hero-fallback .fb-d{display:none}
+.hero.lamp-off .hero-fallback .fb-d-off{display:block}
+:root[data-theme="light"] .hero.lamp-off .hero-fallback .fb-l{display:none}
+:root[data-theme="light"] .hero.lamp-off .hero-fallback .fb-l-off{display:block}
 .hero.scene-live .hero-fallback{opacity:0}
-.hero-fallback img{transition:filter .45s ease}
-.hero.lamp-off .hero-fallback img{filter:brightness(.45) saturate(.8)}
+/* no live scene: the lamp in the still is the switch, like on desktop */
+.hero:not(.scene-live) .hero-fallback{pointer-events:auto;cursor:pointer}
 @media (max-width:640px){
   /* the phone gets the same scene as a still banner under the header */
   .hero{justify-content:flex-start;padding-top:262px}
