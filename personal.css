@@ -276,6 +276,7 @@ h1,h2,h3,.hero-name,.pbody h3,.svc h3,.step h3,.row-top h3{font-family:var(--dis
 .foot-meta{font-family:"IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;color:var(--muted2)}
 
 /* ---------- light theme touches ---------- */
+:root[data-theme="light"] h1{text-shadow:none}
 :root[data-theme="light"] .hero{
   background:
     radial-gradient(70% 50% at 82% 8%,rgba(162,90,6,.10),transparent 62%),
@@ -372,6 +373,8 @@ h1,h2,h3,.hero-name,.pbody h3,.svc h3,.step h3,.row-top h3{font-family:var(--dis
 :root[data-theme="light"] .hero-fallback .fb-l{display:block}
 :root[data-theme="light"] .hero-fallback .fb-d{display:none}
 .hero.scene-live .hero-fallback{opacity:0}
+.hero-fallback img{transition:filter .45s ease}
+.hero.lamp-off .hero-fallback img{filter:brightness(.45) saturate(.8)}
 @media (max-width:640px){
   /* the phone gets the same scene as a still banner under the header */
   .hero{justify-content:flex-start;padding-top:262px}

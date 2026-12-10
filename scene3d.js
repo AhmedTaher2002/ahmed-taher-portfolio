@@ -709,7 +709,7 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
     const hint = document.getElementById('lamp-hint');
 
     /* the lamp dims rather than jumps: one mix value drives every part of it */
-    let lampOn = isLight();
+    let lampOn = window.__lampOn ? window.__lampOn() : true;
     let lampMix = lampOn ? 1 : 0;
     const darkShade = new THREE.Color(0x8d8375);
     const warmShade = new THREE.Color(0xf3e6d2);
@@ -724,9 +724,9 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
     };
     setLampState(lampOn);
 
-    window.addEventListener('ds-theme', (e) => {
+    window.addEventListener('ds-lamp', (e) => {
       if (!e.detail) return;
-      setLampState(!!e.detail.light);
+      setLampState(!!e.detail.on);
     });
 
     /* the button itself is wired in app.js so it works without the scene too */
@@ -801,7 +801,7 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
       const flicker = CINE
         ? 1 + Math.sin((2 * Math.PI * 3 * t) / CYC) * 0.035 + Math.sin((2 * Math.PI * 7 * t) / CYC) * 0.015
         : 1 + Math.sin(t * 2.1) * 0.03 + Math.sin(t * 5.3) * 0.015;
-      const lampTarget = isLight() ? 0.8 : 1;
+      const lampTarget = lampOn ? (isLight() ? 0.8 : 1) : 0;
       lampMix = CINE ? 1 : lampMix + (lampTarget - lampMix) * Math.min(1, dt * 7);
       const lampPeak = isLight() ? 20 : 34;
       lampLight.intensity = lampPeak * lampMix * flicker;

@@ -679,25 +679,33 @@ function applyTheme(mode, save) {
   if (save) { try { localStorage.setItem('ds-theme', mode); } catch (e) {} }
   window.dispatchEvent(new CustomEvent('ds-theme', { detail: { light: r === 'light', mode } }));
 }
+let lampOn = true;
 applyTheme(themeMode, false);
 themeBtns.forEach((b) => b.addEventListener('click', () => { themeMode = b.dataset.mode; applyTheme(themeMode, true); }));
-/* the hero lamp drives the same switch */
+/* the lamp has its own switch, independent of the theme */
 window.__setTheme = (mode) => { if (mode !== 'dark' && mode !== 'light') return; themeMode = mode; applyTheme(mode, true); };
 function syncLampBtn() {
+  const hero = document.querySelector('.hero');
+  if (hero) hero.classList.toggle('lamp-off', !lampOn);
   const b = document.getElementById('lamp-btn');
   if (!b) return;
-  const on = document.documentElement.dataset.theme === 'light';
-  b.setAttribute('aria-pressed', String(on));
-  b.setAttribute('aria-label', on ? 'Turn the desk lamp off' : 'Turn the desk lamp on');
+  b.setAttribute('aria-pressed', String(lampOn));
+  b.setAttribute('aria-label', lampOn ? 'Turn the lamp off' : 'Turn the lamp on');
 }
+window.__lampOn = () => lampOn;
+window.__setLamp = (on) => {
+  lampOn = !!on;
+  syncLampBtn();
+  window.dispatchEvent(new CustomEvent('ds-lamp', { detail: { on: lampOn } }));
+};
 function wireLampBtn() {
   const b = document.getElementById('lamp-btn');
   if (!b || b.dataset.wired) return;
   b.dataset.wired = '1';
   b.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-    themeMode = next;
-    applyTheme(next, true);
+    lampOn = !lampOn;
+    syncLampBtn();
+    window.dispatchEvent(new CustomEvent('ds-lamp', { detail: { on: lampOn } }));
   });
 }
 wireLampBtn();
