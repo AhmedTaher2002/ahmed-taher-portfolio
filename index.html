@@ -10,9 +10,8 @@
   try{
     var q = '';
     try { q = new URLSearchParams(location.search).get('theme') || ''; } catch (e) {}
-    var mode = (q === 'dark' || q === 'light') ? q : (localStorage.getItem('ds-theme') || 'auto');
-    var lightSys = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-    var light = mode === 'light' || (mode === 'auto' && lightSys);
+    var mode = (q === 'dark' || q === 'light') ? q : (localStorage.getItem('ds-theme') === 'light' ? 'light' : 'dark');
+    var light = mode === 'light';
     document.documentElement.dataset.theme = light ? 'light' : 'dark';
     document.documentElement.dataset.themeMode = mode;
   }catch(e){}
@@ -32,7 +31,7 @@
 </script>
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#060b16">
+<meta name="theme-color" content="#04050a">
 <link rel="canonical" href="https://ahmed-taher-full-stack.pages.dev/">
 <link rel="alternate" hreflang="en" href="https://ahmed-taher-full-stack.pages.dev/">
 <link rel="alternate" hreflang="ar" href="https://ahmed-taher-full-stack.pages.dev/?lang=ar">
@@ -76,9 +75,8 @@
   </nav>
   <div class="ctrls">
     <div class="theme" role="group" aria-label="Theme">
-      <button type="button" data-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
       <button type="button" data-mode="light" aria-pressed="false" aria-label="Light" title="Light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.4 12H2.2M21.8 12h-2.2M6.3 6.3 4.8 4.8M19.2 19.2l-1.5-1.5M17.7 6.3l1.5-1.5M4.8 19.2l1.5-1.5"/></svg></button>
-      <button type="button" data-mode="auto" aria-pressed="true" aria-label="Automatic" title="Automatic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 3.6a8.4 8.4 0 0 0 0 16.8Z" fill="currentColor" stroke="none"/></svg></button>
+      <button type="button" data-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
     </div>
     <button class="lang langbtn" id="lang" type="button" aria-label="Switch language">EN</button>
   </div>
@@ -87,7 +85,7 @@
 <main id="top">
   <section class="hero" id="hero">
     <canvas class="hero-scene" id="hero-canvas" aria-hidden="true"></canvas>
-    <div class="hero-fallback" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="hero-fallback" aria-hidden="true"><img class="fb-d" src="assets/shots/scene-dark.jpg" alt="" width="1140" height="744" decoding="async"><img class="fb-l" src="assets/shots/scene-light.jpg" alt="" width="1140" height="744" decoding="async"></div>
     <div class="hero-in">
       <p class="hero-index"><i aria-hidden="true"></i><span data-i18n="hero_index">PORTFOLIO — 2026</span></p>
       <h1 class="hero-name">
@@ -301,9 +299,8 @@
     <div class="foot-bottom">
       <div class="ctrls foot-ctrls">
         <div class="theme" role="group" aria-label="Theme">
-          <button type="button" data-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
           <button type="button" data-mode="light" aria-pressed="false" aria-label="Light" title="Light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.4 12H2.2M21.8 12h-2.2M6.3 6.3 4.8 4.8M19.2 19.2l-1.5-1.5M17.7 6.3l1.5-1.5M4.8 19.2l1.5-1.5"/></svg></button>
-          <button type="button" data-mode="auto" aria-pressed="true" aria-label="Automatic" title="Automatic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 3.6a8.4 8.4 0 0 0 0 16.8Z" fill="currentColor" stroke="none"/></svg></button>
+          <button type="button" data-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
         </div>
         <button class="lang langbtn" type="button" aria-label="Switch language">EN</button>
       </div>

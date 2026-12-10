@@ -54,13 +54,13 @@ h2{
   transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;
   will-change:transform;
 }
-.svc:hover{border-color:rgba(79,195,255,.35);box-shadow:0 40px 80px -30px rgba(0,0,0,.95),0 0 0 1px rgba(79,195,255,.12),inset 0 1px 0 var(--surf2)}
+.svc:hover{border-color:rgba(242,163,60,.35);box-shadow:0 40px 80px -30px rgba(0,0,0,.95),0 0 0 1px rgba(242,163,60,.12),inset 0 1px 0 var(--surf2)}
 .svc .n{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted2);letter-spacing:.12em}
 .svc .ico{
   width:44px;height:44px;border-radius:13px;margin:16px 0 18px;
   display:grid;place-items:center;color:var(--accent);
-  border:1px solid rgba(79,195,255,.24);
-  background:radial-gradient(circle at 30% 25%,rgba(79,195,255,.16),rgba(79,195,255,.02));
+  border:1px solid rgba(242,163,60,.24);
+  background:radial-gradient(circle at 30% 25%,rgba(242,163,60,.16),rgba(242,163,60,.02));
   transform:translateZ(26px);
 }
 .svc .ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -114,7 +114,7 @@ h2{
 .pcard:hover .pover,.pcard.open .pover,.pcard:focus-visible .pover{opacity:1;transform:none}
 .pbody{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px}
 .pbody h3{font-family:"Readex Pro",sans-serif;font-weight:500;font-size:17.5px;line-height:1.4;letter-spacing:-.01em}
-.pstatus{font-size:12px;line-height:1.7;color:var(--muted);border-inline-start:2px solid rgba(79,195,255,.5);padding-inline-start:10px}
+.pstatus{font-size:12px;line-height:1.7;color:var(--muted);border-inline-start:2px solid rgba(242,163,60,.5);padding-inline-start:10px}
 .pacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
 .pact{
   font-size:12.5px;padding:9px 15px;border-radius:999px;border:1px solid var(--line2);
@@ -142,7 +142,7 @@ h2{
   transition:border-color .3s,transform .3s,box-shadow .3s;
   cursor:pointer;
 }
-.row:hover,.row.open{border-color:rgba(79,195,255,.32);transform:translateY(-2px);box-shadow:0 26px 50px -30px #000}
+.row:hover,.row.open{border-color:rgba(242,163,60,.32);transform:translateY(-2px);box-shadow:0 26px 50px -30px #000}
 .row-top{display:flex;align-items:center;gap:10px;min-width:0}
 .row-top h3{overflow-wrap:anywhere}
 .row-top h3{font-family:"Readex Pro",sans-serif;font-weight:500;font-size:15px;line-height:1.4}
@@ -193,10 +193,10 @@ h2{
 .step p{color:var(--muted);font-size:13.5px;line-height:1.8;margin:0}
 .step h3 + p{margin-top:0}
 
-.social.mail{--tint:#6f8cff}
-.social.wa{--tint:#25d366}
-.social.li{--tint:#0a66c2}
-.social.fb{--tint:#1877f2}
+.social.mail{--tint:var(--accent)}
+.social.wa{--tint:var(--accent)}
+.social.li{--tint:var(--accent)}
+.social.fb{--tint:var(--accent)}
 .social.gh{--tint:#8b95a6}
 
 /* ---------- footer ---------- */
@@ -276,7 +276,7 @@ html[lang="ar"] .foot-h{font-family:"Readex Pro",sans-serif;letter-spacing:norma
 .cbig:hover{transform:translateY(-3px);border-color:var(--line3)}
 .cbig .ci{
   display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:12px;
-  background:rgba(37,211,102,.14);color:#25d366;
+  background:rgba(242,163,60,.14);color:var(--accent);
 }
 .cbig .ci svg{width:21px;height:21px;fill:currentColor}
 .cbig b{display:block;font-family:"Readex Pro",sans-serif;font-weight:500;font-size:15px}

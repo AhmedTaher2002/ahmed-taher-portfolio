@@ -660,12 +660,12 @@ try {
 wireForm();
 render(start);
 
-/* ---------- theme: dark / light / automatic ---------- */
+/* ---------- theme: light or dark, dark by default ---------- */
 const themeBtns = Array.from(document.querySelectorAll('.theme button'));
 const sysLight = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
-const resolveTheme = (mode) => (mode === 'auto' ? (sysLight && sysLight.matches ? 'light' : 'dark') : mode);
-let themeMode = 'auto';
-try { themeMode = localStorage.getItem('ds-theme') || 'auto'; } catch (e) {}
+const resolveTheme = (mode) => (mode === 'light' ? 'light' : 'dark');
+let themeMode = 'dark';
+try { themeMode = localStorage.getItem('ds-theme') === 'light' ? 'light' : 'dark'; } catch (e) {}
 try {
   const q = new URLSearchParams(location.search).get('theme');
   if (q === 'dark' || q === 'light') themeMode = q;
@@ -702,7 +702,4 @@ function wireLampBtn() {
 }
 wireLampBtn();
 syncLampBtn();
-if (sysLight) {
-  const onSys = () => { if (themeMode === 'auto') applyTheme('auto', false); };
-  if (sysLight.addEventListener) sysLight.addEventListener('change', onSys); else if (sysLight.addListener) sysLight.addListener(onSys);
-}
+

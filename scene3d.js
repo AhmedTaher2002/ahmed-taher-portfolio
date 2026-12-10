@@ -27,7 +27,7 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
       renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
     } catch (e) { return; }
 
-    const ACCENT = 0x4d90d8;
+    const ACCENT = 0xf2a33c;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 60);
     camera.position.set(0, 1.62, 7.2);
@@ -58,7 +58,7 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
     const lampLight = new THREE.PointLight(0xffd0a0, 34, 14, 2);
 
     /* the monitors throw their own cold-ish light onto the wall and desk */
-    const screenLight = new THREE.PointLight(0x9fc4ff, 7, 9, 2);
+    const screenLight = new THREE.PointLight(0xe6d6c0, 6, 9, 2);
     screenLight.position.set(0.1, 1.0, 0.5);
     group.add(screenLight);
 
@@ -71,9 +71,9 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
     wallGlow.width = wallGlow.height = 256;
     const wctx = wallGlow.getContext('2d');
     const wg = wctx.createRadialGradient(128, 150, 10, 128, 150, 128);
-    wg.addColorStop(0, 'rgba(77,144,216,0.30)');
-    wg.addColorStop(0.45, 'rgba(77,144,216,0.10)');
-    wg.addColorStop(1, 'rgba(77,144,216,0)');
+    wg.addColorStop(0, 'rgba(242,163,60,0.30)');
+    wg.addColorStop(0.45, 'rgba(242,163,60,0.10)');
+    wg.addColorStop(1, 'rgba(242,163,60,0)');
     wctx.fillStyle = wg; wctx.fillRect(0, 0, 256, 256);
     const wallTex = new THREE.CanvasTexture(wallGlow);
     const wallMat = new THREE.MeshStandardMaterial({ color: 0x0a0a0c, roughness: 1, metalness: 0 });
@@ -140,13 +140,13 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
           const cx = c.getContext('2d');
           cx.drawImage(img, 0, 0, cw, ch);
           cx.globalCompositeOperation = 'multiply';
-          cx.fillStyle = '#b9c6d6'; cx.fillRect(0, 0, cw, ch);
+          cx.fillStyle = '#c9c7c2'; cx.fillRect(0, 0, cw, ch);
           cx.globalCompositeOperation = 'source-over';
-          cx.fillStyle = 'rgba(8,14,26,0.10)'; cx.fillRect(0, 0, cw, ch);
+          cx.fillStyle = 'rgba(14,11,6,0.10)'; cx.fillRect(0, 0, cw, ch);
           const sheen = cx.createLinearGradient(0, 0, cw * 0.9, ch);
-          sheen.addColorStop(0, 'rgba(220,236,255,0.16)');
-          sheen.addColorStop(0.42, 'rgba(220,236,255,0.03)');
-          sheen.addColorStop(1, 'rgba(6,12,24,0.14)');
+          sheen.addColorStop(0, 'rgba(255,248,236,0.16)');
+          sheen.addColorStop(0.42, 'rgba(255,248,236,0.03)');
+          sheen.addColorStop(1, 'rgba(18,12,6,0.14)');
           cx.fillStyle = sheen; cx.fillRect(0, 0, cw, ch);
           const tex = new THREE.CanvasTexture(c);
           tex.colorSpace = THREE.SRGBColorSpace;
@@ -319,7 +319,7 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
       ['s', "    height - (d.value / max) * height,"],
       ['p', "  ]);"],
       ['p', "  return <svg viewBox={`0 0 ${width} ${height}`}>"],
-      ['s', "    <path d={toPath(pts)} stroke=\"var(--amber)\" fill=\"none\" />"],
+      ['s', "    <path d={toPath(pts)} stroke=\"var(--accent)\" fill=\"none\" />"],
       ['p', "  </svg>;"],
       ['k', "}"],
       ['', ""],
@@ -347,7 +347,7 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
       ['k', "}"],
       ['', ""]
     ];
-    const CODE_COL = { c: '#5c6d84', k: '#4d90d8', p: '#cfdaea', s: '#8fb0d4' };
+    const CODE_COL = { c: '#8b8175', k: '#f4b552', p: '#efe6d6', s: '#a8c9a2' };
     const LINE_H = 22, CODE_TOP = 46, CODE_BOTTOM = 424;
     const VISIBLE = Math.floor((CODE_BOTTOM - CODE_TOP) / LINE_H);
     const CPS = 46; /* characters per second: busy, still readable */
@@ -355,9 +355,9 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
     /* the code stream is a pure function of time, so it never stops and never repeats a frame */
     const drawCode = (t) => {
       const { ctx, c } = codeScreen;
-      ctx.fillStyle = '#0b1424'; ctx.fillRect(0, 0, c.width, c.height);
-      ctx.fillStyle = '#0d1728'; ctx.fillRect(0, 0, c.width, 26);
-      ctx.fillStyle = '#2b3a4d';
+      ctx.fillStyle = '#131110'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = '#141210'; ctx.fillRect(0, 0, c.width, 26);
+      ctx.fillStyle = '#3a3630';
       [10, 22, 34].forEach((x) => { ctx.beginPath(); ctx.arc(x, 13, 3, 0, 7); ctx.fill(); });
       ctx.font = MONO;
       const totalChars = CODE.reduce((n, l) => n + l[1].length + 1, 0);
@@ -379,13 +379,13 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
         const kind = CODE[i][0];
         const full = CODE[i][1];
         const shown = i === current ? full.slice(0, charsInLine) : full;
-        ctx.fillStyle = '#2c3a4d';
+        ctx.fillStyle = '#2a2620';
         ctx.fillText(String(lineNo + i + 1).padStart(4, ' '), 8, y);
-        ctx.fillStyle = CODE_COL[kind] || '#cfdaea';
+        ctx.fillStyle = CODE_COL[kind] || '#efe6d6';
         ctx.fillText(shown, 46, y);
         if (i === current && Math.floor(performance.now() / 420) % 2 === 0) {
           const wpx = ctx.measureText(shown).width;
-          ctx.fillStyle = '#4d90d8';
+          ctx.fillStyle = '#f4b552';
           ctx.fillRect(48 + wpx, y - 10, 7, 13);
         }
         y += LINE_H;
@@ -489,83 +489,64 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
     pScreen.position.z = 0.019;
     phone.add(pScreen);
 
-    /* ---------- desk lamp ---------- */
-    const lamp = new THREE.Group();
-    lamp.scale.setScalar(0.9);
-    lamp.position.set(-2.80, 0, 0.74);
-    lamp.rotation.y = 0.5;
-    group.add(lamp);
-
+    /* ---------- pendant lamp hanging over the desk ---------- */
     const metal = new THREE.MeshStandardMaterial({ color: 0x2a2f38, roughness: 0.34, metalness: 0.85 });
     const metalDark = new THREE.MeshStandardMaterial({ color: 0x171b22, roughness: 0.45, metalness: 0.7 });
 
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.35, 0.085, 48), metal);
-    base.position.y = 0.043;
-    lamp.add(base);
-    const baseRim = new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.018, 10, 48), metal);
-    baseRim.rotation.x = Math.PI / 2;
-    baseRim.position.y = 0.086;
-    lamp.add(baseRim);
-    const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.1, 0.07, 28), metalDark);
-    collar.position.y = 0.12;
-    lamp.add(collar);
+    const PX = -1.52, PZ = 0.66;          /* where it hangs */
+    const SHADE_Y = 1.92;                  /* middle of the shade */
+    const CEIL_Y = 4.6;                    /* off the top of the frame */
 
-    const j0 = new THREE.Vector3(0, 0.15, 0);
-    const j1 = new THREE.Vector3(0.1, 0.95, -0.1);
-    const j2 = new THREE.Vector3(0.6, 1.26, 0.16);
-    lamp.add(tube(j0, j1, 0.023, metal));
-    lamp.add(tube(j1, j2, 0.02, metal));
+    const pendant = new THREE.Group();
+    group.add(pendant);
 
-    const knuckle = (pt, r) => {
-      const g = new THREE.Group();
-      g.position.copy(pt);
-      const ball = new THREE.Mesh(new THREE.SphereGeometry(r, 22, 16), metalDark);
-      g.add(ball);
-      const bolt = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.42, r * 0.42, r * 2.7, 14), metal);
-      bolt.rotation.z = Math.PI / 2;
-      g.add(bolt);
-      lamp.add(g);
-      return g;
-    };
-    knuckle(j1, 0.05);
-    knuckle(j2, 0.045);
+    /* the flex, from the ceiling down to the shade */
+    const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, CEIL_Y - (SHADE_Y + 0.17), 10), metalDark);
+    cord.position.set(PX, (CEIL_Y + SHADE_Y + 0.17) / 2, PZ);
+    pendant.add(cord);
+    const canopy = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.09, 0.05, 20), metal);
+    canopy.position.set(PX, CEIL_Y, PZ);
+    pendant.add(canopy);
 
-    const head = new THREE.Group();
-    head.position.copy(j2);
-    head.rotation.set(0.26, 0.12, -0.8);
-    lamp.add(head);
-
+    /* the shade: a tapered cone with real thickness, opening downward */
     const shadeOuter = new THREE.MeshStandardMaterial({
       color: 0x1d232c, roughness: 0.38, metalness: 0.62, side: THREE.DoubleSide
     });
     const shadeInner = new THREE.MeshStandardMaterial({
-      color: 0xf3e6d2, emissive: 0xffd9a8, emissiveIntensity: 0.12, roughness: 0.55, metalness: 0.1, side: THREE.BackSide
+      color: 0xf3e6d2, emissive: 0xffd9a8, emissiveIntensity: 0.6, roughness: 0.55, metalness: 0.1, side: THREE.BackSide
     });
-    const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.3, 0.27, 48, 1, true), shadeOuter);
-    head.add(shade);
-    const shadeIn = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.288, 0.265, 48, 1, true), shadeInner);
-    shadeIn.position.y = 0.004;
-    head.add(shadeIn);
-    const shadeCap = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.118, 0.05, 32), metal);
-    shadeCap.position.y = 0.155;
-    head.add(shadeCap);
+    const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.37, 0.34, 56, 1, true), shadeOuter);
+    shade.position.set(PX, SHADE_Y, PZ);
+    pendant.add(shade);
+    const shadeIn = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.358, 0.335, 56, 1, true), shadeInner);
+    shadeIn.position.set(PX, SHADE_Y + 0.003, PZ);
+    pendant.add(shadeIn);
+    const shadeCap = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.115, 0.055, 28), metal);
+    shadeCap.position.set(PX, SHADE_Y + 0.19, PZ);
+    pendant.add(shadeCap);
     const rim = new THREE.Mesh(
-      new THREE.TorusGeometry(0.3, 0.009, 10, 48),
-      new THREE.MeshStandardMaterial({ color: 0x8d97a6, roughness: 0.3, metalness: 0.9 })
+      new THREE.TorusGeometry(0.37, 0.011, 10, 56),
+      new THREE.MeshStandardMaterial({ color: 0x9aa4b2, roughness: 0.28, metalness: 0.92 })
     );
     rim.rotation.x = Math.PI / 2;
-    rim.position.y = -0.135;
-    head.add(rim);
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.062, 22, 16), new THREE.MeshBasicMaterial({ color: 0xffe6c4 }));
-    bulb.position.y = -0.09;
-    head.add(bulb);
-    const filament = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.018, 0.018, 0.05, 10),
-      new THREE.MeshBasicMaterial({ color: 0xfff2dd })
-    );
-    filament.position.y = -0.12;
-    head.add(filament);
+    rim.position.set(PX, SHADE_Y - 0.17, PZ);
+    pendant.add(rim);
 
+    /* the bulb, sitting just inside the opening */
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.078, 24, 18), new THREE.MeshBasicMaterial({ color: 0xffe6c4 }));
+    bulb.position.set(PX, SHADE_Y - 0.09, PZ);
+    pendant.add(bulb);
+    const filament = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.02, 0.02, 0.055, 10),
+      new THREE.MeshBasicMaterial({ color: 0xfff3e0 })
+    );
+    filament.position.set(PX, SHADE_Y - 0.14, PZ);
+    pendant.add(filament);
+    const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.06, 16), metalDark);
+    socket.position.set(PX, SHADE_Y + 0.02, PZ);
+    pendant.add(socket);
+
+    /* its glow, and the light itself, carried with it */
     const glowCanvas = document.createElement('canvas');
     glowCanvas.width = glowCanvas.height = 128;
     const gctx = glowCanvas.getContext('2d');
@@ -579,11 +560,28 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
       map: new THREE.CanvasTexture(glowCanvas), color: 0xffc98a, transparent: true,
       opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false
     }));
-    glow.scale.set(1.7, 1.7, 1);
-    glow.position.y = -0.1;
-    head.add(glow);
-    lampLight.position.set(0, -0.2, 0.02);
-    head.add(lampLight);
+    glow.scale.set(1.9, 1.9, 1);
+    glow.position.set(PX, SHADE_Y - 0.1, PZ);
+    pendant.add(glow);
+    lampLight.position.set(PX, SHADE_Y - 0.22, PZ);
+    group.add(lampLight);
+
+    /* the beam of light it throws down onto the desk */
+    const beamCanvas = document.createElement('canvas');
+    beamCanvas.width = 8; beamCanvas.height = 128;
+    const bctx = beamCanvas.getContext('2d');
+    const bgr = bctx.createLinearGradient(0, 0, 0, 128);
+    bgr.addColorStop(0, 'rgba(255,224,186,0.85)');
+    bgr.addColorStop(0.45, 'rgba(255,206,152,0.34)');
+    bgr.addColorStop(1, 'rgba(255,196,140,0)');
+    bctx.fillStyle = bgr; bctx.fillRect(0, 0, 8, 128);
+    const beamMat = new THREE.MeshBasicMaterial({
+      map: new THREE.CanvasTexture(beamCanvas), transparent: true, opacity: 0.14,
+      depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide
+    });
+    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.8, 1.7, 44, 1, true), beamMat);
+    beam.position.set(PX, SHADE_Y - 0.17 - 0.85, PZ);
+    pendant.add(beam);
 
     /* ---------- printer and scanner ---------- */
     const shellMat = new THREE.MeshStandardMaterial({ color: 0x1a1c1f, roughness: 0.55, metalness: 0.3 });
@@ -643,12 +641,12 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
     pg2.addColorStop(1, 'rgba(255,196,140,0)');
     pctx.fillStyle = pg2; pctx.fillRect(0, 0, 256, 256);
     const pool = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.6, 2.6),
+      new THREE.PlaneGeometry(2.9, 2.9),
       new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(poolCanvas), transparent: true,
         opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending })
     );
     pool.rotation.x = -Math.PI / 2;
-    pool.position.set(-1.92, 0.012, 0.98);
+    pool.position.set(-1.5, 0.012, 0.78);
     group.add(pool);
 
     /* ---------- floating shapes for depth ---------- */
@@ -692,10 +690,10 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
       key.intensity = light ? 0.5 : 0.55;
       screenLight.intensity = light ? 3 : 7;
       fill.intensity = light ? 3 : 6;
-      wallMat.color.set(light ? 0xefe4d3 : 0x0a0a0c);
+      wallMat.color.set(light ? 0xc4bbae : 0x0a0a0c);
       deskMat.color.set(light ? 0x8d8478 : 0x17130e);
       bezelMat.color.set(light ? 0x2a2a2e : 0x101013);
-      wallHalo.material.opacity = light ? 0.16 : 0.9;
+      wallHalo.material.opacity = light ? 0.1 : 0.9;
       pool.visible = !light;
       satMat.emissiveIntensity = light ? 0.08 : 0.14;
       dust.material.opacity = light ? 0.3 : 0.45;
@@ -704,7 +702,7 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
     applyTheme(isLight());
 
     /* ---------- the lamp is the switch ---------- */
-    const lampHit = [shade, shadeIn, bulb, base, baseRim, shadeCap, head];
+    const lampHit = [shade, shadeIn, bulb, rim, shadeCap, cord];
     const raycaster = new THREE.Raycaster();
     const ndc = new THREE.Vector2();
     const btn = document.getElementById('lamp-btn');
@@ -713,7 +711,7 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
     /* the lamp dims rather than jumps: one mix value drives every part of it */
     let lampOn = isLight();
     let lampMix = lampOn ? 1 : 0;
-    const darkShade = new THREE.Color(0x4c453b);
+    const darkShade = new THREE.Color(0x8d8375);
     const warmShade = new THREE.Color(0xf3e6d2);
     const darkBulb = new THREE.Color(0x2a2620);
     const warmBulb = new THREE.Color(0xffe6c4);
@@ -803,12 +801,14 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
       const flicker = CINE
         ? 1 + Math.sin((2 * Math.PI * 3 * t) / CYC) * 0.035 + Math.sin((2 * Math.PI * 7 * t) / CYC) * 0.015
         : 1 + Math.sin(t * 2.1) * 0.03 + Math.sin(t * 5.3) * 0.015;
-      lampMix = CINE ? 1 : lampMix + ((lampOn ? 1 : 0) - lampMix) * Math.min(1, dt * 7);
+      const lampTarget = isLight() ? 0.8 : 1;
+      lampMix = CINE ? 1 : lampMix + (lampTarget - lampMix) * Math.min(1, dt * 7);
       const lampPeak = isLight() ? 20 : 34;
       lampLight.intensity = lampPeak * lampMix * flicker;
       glow.material.opacity = 0.72 * lampMix * (CINE ? (0.95 + Math.sin((2 * Math.PI * 3 * t) / CYC) * 0.05) : (0.95 + Math.sin(t * 2.1) * 0.05));
       if (pool.visible) pool.material.opacity = 0.9 * lampMix;
-      shadeInner.emissiveIntensity = 0.03 + 0.57 * lampMix;
+      beam.material.opacity = 0.06 * lampMix;
+      shadeInner.emissiveIntensity = 0.08 + 0.52 * lampMix;
       shadeInner.color.copy(darkShade).lerp(warmShade, lampMix);
       bulb.material.color.copy(darkBulb).lerp(warmBulb, lampMix);
       if (hint && hintUntil && now >= hintUntil) {
