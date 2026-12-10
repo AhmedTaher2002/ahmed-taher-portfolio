@@ -259,7 +259,7 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
     const codeScreen = makeCanvasTex(720, 440);
     const buildScreen = makeCanvasTex(720, 440);
 
-    const MONO = '13px ui-monospace, SFMono-Regular, Menlo, monospace';
+    const MONO = '12px ui-monospace, SFMono-Regular, Menlo, monospace';
     const CODE = [
       ['c', "// orders.service.ts"],
       ['k', "import { Injectable } from '@nestjs/common';"],
@@ -348,9 +348,10 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
       ['', ""]
     ];
     const CODE_COL = { c: '#8b8175', k: '#f4b552', p: '#efe6d6', s: '#a8c9a2' };
-    const LINE_H = 22, CODE_TOP = 46, CODE_BOTTOM = 424;
+    const LINE_H = 18, CODE_TOP = 42, CODE_BOTTOM = 428;
     const VISIBLE = Math.floor((CODE_BOTTOM - CODE_TOP) / LINE_H);
-    const CPS = 46; /* characters per second: busy, still readable */
+    const CPS = 52;      /* characters per second: busy, still readable */
+    const PREFILL = 1400; /* start with the editor already full, never an empty screen */
 
     /* the code stream is a pure function of time, so it never stops and never repeats a frame */
     const drawCode = (t) => {
@@ -361,7 +362,7 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
       [10, 22, 34].forEach((x) => { ctx.beginPath(); ctx.arc(x, 13, 3, 0, 7); ctx.fill(); });
       ctx.font = MONO;
       const totalChars = CODE.reduce((n, l) => n + l[1].length + 1, 0);
-      let budget = Math.max(0, t * CPS);
+      let budget = PREFILL + Math.max(0, t * CPS);
       let idx = Math.floor(budget / totalChars);
       let inLoop = budget % totalChars;
       let lineNo = idx * CODE.length;
@@ -375,18 +376,26 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
       const charsInLine = Math.max(0, inLoop - used);
       const first = Math.max(0, current - VISIBLE + 1);
       let y = CODE_TOP;
+      /* the line being typed sits on a faint band, like a live editor */
+      const bandTop = CODE_TOP + (current - first) * LINE_H - LINE_H + 5;
+      ctx.fillStyle = 'rgba(255,235,205,0.045)';
+      ctx.fillRect(0, bandTop, c.width, LINE_H);
+      ctx.fillStyle = 'rgba(255,235,205,0.10)';
+      ctx.fillRect(0, bandTop, 2, LINE_H);
+      ctx.fillStyle = '#2b2721';
+      ctx.fillRect(36, 34, 1, c.height - 34);
       for (let i = first; i <= current; i++) {
         const kind = CODE[i][0];
         const full = CODE[i][1];
         const shown = i === current ? full.slice(0, charsInLine) : full;
         ctx.fillStyle = '#2a2620';
-        ctx.fillText(String(lineNo + i + 1).padStart(4, ' '), 8, y);
+        ctx.fillText(String(lineNo + i + 1).padStart(4, ' '), 6, y);
         ctx.fillStyle = CODE_COL[kind] || '#efe6d6';
-        ctx.fillText(shown, 46, y);
+        ctx.fillText(shown, 44, y);
         if (i === current && Math.floor(performance.now() / 420) % 2 === 0) {
           const wpx = ctx.measureText(shown).width;
           ctx.fillStyle = '#f4b552';
-          ctx.fillRect(48 + wpx, y - 10, 7, 13);
+          ctx.fillRect(46 + wpx, y - 9, 6, 12);
         }
         y += LINE_H;
       }
