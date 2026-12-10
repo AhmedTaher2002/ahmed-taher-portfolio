@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>أحمد طاهر — Full-Stack Developer</title>
-<meta name="description" content="أحمد طاهر — مطوّر Full-Stack من القاهرة. .NET و Angular و React و Flutter. أنظمة ERP ونقاط بيع ومنصات حجز وإدارة أسطول.">
+<title>Ahmed Taher — Full-Stack Developer</title>
+<meta name="description" content="Ahmed Taher — full-stack developer in Cairo. .NET, Angular, React and Flutter. ERP systems, point of sale, booking platforms and fleet management.">
 <script>
 (function(){
   try{
@@ -18,26 +18,38 @@
   }catch(e){}
 })();
 </script>
+<script>
+(function(){
+  try{
+    var q = '';
+    try { q = new URLSearchParams(location.search).get('lang') || ''; } catch (e) {}
+    var s = (q === 'ar' || q === 'en') ? q : (localStorage.getItem('at-lang') || 'en');
+    var ar = s === 'ar';
+    document.documentElement.lang = ar ? 'ar' : 'en';
+    document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  }catch(e){}
+})();
+</script>
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#04050a">
+<meta name="theme-color" content="#060b16">
 <link rel="canonical" href="https://ahmed-taher-full-stack.pages.dev/">
-<link rel="alternate" hreflang="ar" href="https://ahmed-taher-full-stack.pages.dev/">
-<link rel="alternate" hreflang="en" href="https://ahmed-taher-full-stack.pages.dev/?lang=en">
+<link rel="alternate" hreflang="en" href="https://ahmed-taher-full-stack.pages.dev/">
+<link rel="alternate" hreflang="ar" href="https://ahmed-taher-full-stack.pages.dev/?lang=ar">
 <link rel="alternate" hreflang="x-default" href="https://ahmed-taher-full-stack.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ahmed Taher">
 <meta property="og:url" content="https://ahmed-taher-full-stack.pages.dev/">
-<meta property="og:title" content="أحمد طاهر — Full-Stack Developer">
-<meta property="og:description" content="مطوّر Full-Stack من القاهرة: .NET و Angular و React و Flutter. أنظمة إدارة وERP ونقاط بيع ومنصات حجز.">
+<meta property="og:title" content="Ahmed Taher — Full-Stack Developer">
+<meta property="og:description" content="Full-stack developer in Cairo: .NET, Angular, React and Flutter. Management systems, ERP, point of sale and booking platforms.">
 <meta property="og:image" content="https://ahmed-taher-full-stack.pages.dev/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="ar_EG">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="أحمد طاهر — Full-Stack Developer">
-<meta name="twitter:description" content="مطوّر Full-Stack من القاهرة: .NET و Angular و React و Flutter.">
+<meta name="twitter:title" content="Ahmed Taher — Full-Stack Developer">
+<meta name="twitter:description" content="Full-stack developer in Cairo: .NET, Angular, React and Flutter.">
 <meta name="twitter:image" content="https://ahmed-taher-full-stack.pages.dev/assets/og.jpg">
 <link rel="stylesheet" href="fonts/readex.css">
 <link rel="stylesheet" href="fonts/plexar.css">
@@ -56,6 +68,7 @@
   </a>
   <nav class="menu">
     <a href="#about" data-i18n="nav_about">نبذة</a>
+    <a href="#ai" data-i18n="nav_ai">طريقة الشغل</a>
     <a href="#stack" data-i18n="nav_stack">الستاك</a>
     <a href="#projects" data-i18n="nav_projects">المشاريع</a>
     <a href="#process" data-i18n="nav_process">طريقة الشغل</a>
@@ -86,6 +99,10 @@
       <div class="hero-cta">
         <a class="btn" href="#projects"><span data-i18n="cta1">شوف المشاريع</span></a>
         <a class="tlink" href="#process" data-i18n="cta2">طريقة شغلي</a>
+        <button class="lamp-btn" id="lamp-btn" type="button" aria-pressed="false" aria-label="Turn the desk lamp on">
+          <i class="lamp-dot" aria-hidden="true"></i><span data-i18n="lamp">Lamp</span>
+        </button>
+        <span class="lamp-hint" id="lamp-hint" aria-hidden="true" data-i18n="lamp_hint">Click the lamp</span>
       </div>
     </div>
     <div class="hero-strip" id="hero-strip"></div>
@@ -112,10 +129,21 @@
     </div>
   </section>
 
+  <section class="sec" id="ai">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="kicker"><span>02</span> <span data-i18n="ai_kicker">طريقة الشغل</span></p>
+        <h2 data-i18n="ai_title">AI agents في اللوب، والقرار عليّا</h2>
+        <p class="sub" data-i18n="ai_sub">دي الطريقة الحقيقية مش شعار.</p>
+      </div>
+      <div class="steps" id="ai-steps"></div>
+    </div>
+  </section>
+
   <section class="sec" id="stack">
     <div class="wrap">
       <div class="sechead">
-        <p class="kicker"><span>02</span> <span data-i18n="stack_kicker">الستاك</span></p>
+        <p class="kicker"><span>03</span> <span data-i18n="stack_kicker">الستاك</span></p>
         <h2 data-i18n="stack_title">اللي بشتغل بيه</h2>
         <p class="sub" data-i18n="stack_sub">كل حاجة هنا مستخدمة في مشروع شغال، مش قايمة على ورق.</p>
       </div>
@@ -126,7 +154,7 @@
   <section class="sec" id="projects">
     <div class="wrap">
       <div class="sechead">
-        <p class="kicker"><span>03</span> <span data-i18n="projects_kicker">المشاريع</span></p>
+        <p class="kicker"><span>04</span> <span data-i18n="projects_kicker">المشاريع</span></p>
         <h2 data-i18n="projects_title">أنظمة بنيتها</h2>
         <p class="sub" data-i18n="projects_sub">أنظمة شغالة فعلاً. الصور من نسخ حقيقية، والبيانات في بعضها تجريبية.</p>
       </div>
@@ -156,7 +184,7 @@
   <section class="sec" id="process">
     <div class="wrap">
       <div class="sechead">
-        <p class="kicker"><span>04</span> <span data-i18n="process_kicker">طريقة الشغل</span></p>
+        <p class="kicker"><span>05</span> <span data-i18n="process_kicker">طريقة الشغل</span></p>
         <h2 data-i18n="process_title">بشتغل إزاي</h2>
         <p class="sub" data-i18n="process_sub">من أول جلسة لحد ما النظام يشتغل عندك، خطوة بخطوة.</p>
       </div>
@@ -167,7 +195,7 @@
   <section class="sec" id="faq">
     <div class="wrap">
       <div class="sechead">
-        <p class="kicker"><span>05</span> <span data-i18n="faq_kicker">أسئلة</span></p>
+        <p class="kicker"><span>06</span> <span data-i18n="faq_kicker">أسئلة</span></p>
         <h2 data-i18n="faq_title">أسئلة بتتكرر</h2>
         <p class="sub" data-i18n="faq_sub">أربع حاجات بيتسألوا في أول كل شغل.</p>
       </div>
@@ -178,7 +206,7 @@
   <section class="sec" id="contact">
     <div class="wrap">
       <div class="sechead">
-        <p class="kicker"><span>06</span> <span data-i18n="contact_kicker">تواصل</span></p>
+        <p class="kicker"><span>07</span> <span data-i18n="contact_kicker">تواصل</span></p>
         <h2 data-i18n="contact_title">كلّمني</h2>
         <p class="sub" data-i18n="contact_sub">واتساب أسرع حاجة. ولو حابب اكتب الشغل في الفورم وابعته جاهز.</p>
       </div>
@@ -187,7 +215,10 @@
         <div class="cside">
           <a class="cbig reveal" href="https://wa.me/201143788004" target="_blank" rel="noopener">
             <span class="ci"><svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.22 3.07c.15.2 2.09 3.2 5.07 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9a11.82 11.82 0 0 0-3.48-8.4"/></svg></span>
-            <span><b data-i18n="c_wa">واتساب</b><em>+20 114 378 8004</em></span>
+            <span><b data-i18n="c_wa">واتساب · الرقم ١</b><em>+20 114 378 8004</em></span>
+          </a>
+          <a class="cline reveal" style="--i:1" href="tel:+201096318125">
+            <span data-i18n="c_phone2">تليفون · الرقم ٢</span><b>+20 109 631 8125</b>
           </a>
           <a class="cline reveal" style="--i:1" href="mailto:ahmed.taher.salah.1@gmail.com">
             <span data-i18n="c_mail1">إيميل ١</span><b>ahmed.taher.salah.1@gmail.com</b>
@@ -244,6 +275,7 @@
       <nav class="foot-col" aria-label="Sections">
         <p class="foot-h" data-i18n="foot_sec">الموقع</p>
         <a href="#about" data-i18n="nav_about">نبذة</a>
+        <a href="#ai" data-i18n="nav_ai">طريقة الشغل</a>
         <a href="#stack" data-i18n="nav_stack">الستاك</a>
         <a href="#projects" data-i18n="nav_projects">المشاريع</a>
         <a href="#team" data-i18n="nav_team">الفريق</a>

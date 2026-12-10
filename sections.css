@@ -166,7 +166,7 @@ h2{
 /* ---------- socials ---------- */
 .socials{display:grid;gap:12px;margin-top:34px}
 @media(min-width:760px){.socials{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1100px){.socials{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1100px){.socials{grid-template-columns:repeat(3,1fr)}}
 .social{
   position:relative;display:flex;flex-direction:column;gap:6px;
   padding:20px;border-radius:18px;border:1px solid var(--line);
@@ -201,7 +201,7 @@ h2{
 
 /* ---------- footer ---------- */
 /* ---------- footer ---------- */
-.foot{margin-top:84px;border-top:1px solid var(--line);padding:44px 0 40px;background:linear-gradient(to bottom,var(--surf),transparent)}
+.foot{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 40px;background:linear-gradient(to bottom,var(--surf),transparent)}
 .foot-top{display:grid;gap:32px}
 @media(min-width:700px){.foot-top{grid-template-columns:1fr 1fr;gap:30px}}
 @media(min-width:1000px){.foot-top{grid-template-columns:1.45fr .85fr .8fr 1.3fr;gap:26px}
@@ -335,4 +335,4 @@ html[lang="ar"] .foot-h{font-family:"Readex Pro",sans-serif;letter-spacing:norma
 .about-text .lead-p{font-size:clamp(16.5px,1.45vw,20px);line-height:1.8;color:var(--ink);max-width:46ch}
 @media(max-width:900px){.about-text{max-width:none}}
 .social .sval{overflow-wrap:anywhere}
-@media(min-width:1100px){.socials{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:1100px){.socials{grid-template-columns:repeat(3,1fr)}}

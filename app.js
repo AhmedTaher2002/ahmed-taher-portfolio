@@ -2,30 +2,45 @@
 
 const SITE = 'https://ahmed-taher-full-stack.pages.dev/';
 
+const AI_COPY = {};
+
 const T = {
   ar: {
     team_kicker: 'الفريق', team_title: 'اللي بيبني الأنظمة دي', team_sub: 'كل واحد في الفريق مسؤول عن جزء شغال فعلاً: الكود، الواجهة، الداتا، والنشر.',
-    nav_team: 'الفريق',
-    nav_about: 'نبذة', nav_stack: 'الستاك', nav_projects: 'المشاريع', nav_process: 'طريقة الشغل', nav_contact: 'تواصل',
+    nav_team: 'الفريق', lamp: 'الإضاءة', lamp_hint: 'دوس على اللمبة',
+    ai_kicker: 'طريقة الشغل',
+    ai_title: 'AI agents في اللوب، والقرار عليّا',
+    ai_sub: 'دي الطريقة الحقيقية مش شعار. كل خطوة بتمر عليّا قبل ما تتقبل.',
+    ai_step1_t: 'المواصفات قبل الكود',
+    ai_step1_d: 'مين بيستخدم النظام، وإيه اللي بيوقف شغله، وإيه الأرقام اللي بيتحاسب عليها. مفيش كود قبل ما ده يبقى واضح.',
+    ai_step2_t: 'الـ agents بتقرا وتخطط وتكتب',
+    ai_step2_d: 'بتقرا الكود وتقترح الخطة وتكتب جزء كبير من النسخة الأولى والتوثيق والاختبارات، بالتوازي.',
+    ai_step3_t: 'أنا براجع كل سطر',
+    ai_step3_d: 'المعمارية والصلاحيات وشكل الداتا والحالات الحدّية قراراتي. بشغّل النظام وبكسّره وبصلّح اللي الـ agents غلطت فيه.',
+    ai_step4_t: 'اختبار وتوثيق وتسليم',
+    ai_step4_d: 'بتاخد كود مقروء، وREADME بيشرحه، ونظام شفته شغال بنفسي. مش ديمو.',
+    nav_ai: 'طريقة الشغل مع AI',
+    nav_process: 'التنفيذ',
+    nav_about: 'نبذة', nav_stack: 'الستاك', nav_projects: 'المشاريع', nav_process: 'التنفيذ', nav_contact: 'تواصل',
     eyebrow: 'القاهرة · Full-Stack Developer',
-    hero_index: 'بورتفوليو — 2026', hero_name_ar: 'أحمد طاهر', hero_role: 'مهندس برمجيات Full-Stack', hero_meta: '.NET · Angular · React · Flutter',
+    hero_index: 'بورتفوليو — 2026', hero_name_ar: 'أحمد طاهر', hero_role: 'مهندس Full-Stack — React و Flutter و .NET', hero_meta: 'React · Flutter · .NET · AI agents',
     h1: 'ببني الأنظمة اللي <span class="hl">الشركات بتشتغل عليها</span> كل يوم',
-    lead: '.NET و Angular و React و Flutter — من الداتابيز لآخر شاشة.',
+    lead: 'React و Flutter في الواجهة والموبايل، .NET على السيرفر، وAI agents في اللوب — والمراجعة النهائية عليّا قبل أي تسليم.',
     cta1: 'شوف المشاريع', cta2: 'طريقة شغلي',
     trust1: '.NET · Angular · React · Flutter', trust2: 'عربي وإنجليزي',
     about_kicker: 'نبذة', about_title: 'عني',
-    about_p1: 'أنا أحمد طاهر، مهندس برمجيات Full-Stack من القاهرة. الأساس عندي .NET و Angular، ومعاهم React و Flutter لما المشروع يطلبهم. اتخرجت سنة 2024، ومن ساعتها وأنا ببني أنظمة كاملة بتشتغل عند ناس فعلاً: ERP، نقاط بيع، منصات حجز، وإدارة أسطول.',
-    about_p2: 'بشتغل على أي نوع مشروع. مش مربوط بنوع واحد، لأن اللي بيتغير هو الأدوات، واللي بيفضل هو طريقة التفكير: داتا وصلاحيات وشاشات وتقارير ناس بتاخد بيها قرار كل يوم. وبفهم البيزنس الأول — مين بيستخدم النظام، وإيه اللي بيوقف الشغل، وإيه الأرقام اللي بتتحاسب عليها — وبعدين أكتب كود.',
-    about_p3: 'بستخدم AI agents في التحليل والتوثيق وتوليد الكود وكتابة الاختبارات، وبيراجعوا شغلي كمان. ده اللي بيخليني أسلّم أسرع من غير ما الجودة تقع: السرعة من الأدوات، والقرار والمراجعة النهائية عليّا أنا.',
+    about_p1: 'أنا أحمد طاهر، مهندس Full-Stack من القاهرة. أكتر شغلي React و Flutter، ومعاهم .NET و SQL على السيرفر. اتخرجت سنة 2024، ومن ساعتها وأنا ببني أنظمة كاملة بتشتغل فعلاً: ERP، نقاط بيع، منصات حجز، وإدارة أسطول.',
+    about_p2: 'بشتغل مع AI agents بشكل معلن. هما بيقروا الكود، وبيخططوا، وبيكتبوا جزء كبير من النسخة الأولى والتوثيق والاختبارات. القرار المعماري والمراجعة والاختبار عليّا أنا. السرعة من الأدوات، والقرار والمسؤولية عليّا.',
+    about_p3: 'البيزنس الأول: مين بيستخدم النظام، وإيه اللي بيوقف شغله، وإيه الأرقام اللي بيتحاسب عليها. وبعدين الكود، عربي وإنجليزي، ويب وموبايل.',
     stack_kicker: 'الستاك', stack_title: 'اللي بشتغل بيه', stack_sub: 'كل حاجة هنا مستخدمة في مشروع شغال، مش قايمة على ورق.',
     projects_kicker: 'المشاريع', projects_title: 'أنظمة بنيتها',
     projects_sub: 'أنظمة شغالة فعلاً. الصور من نسخ حقيقية، والبيانات في بعضها تجريبية.',
     archive_kicker: 'الأرشيف', archive_title: 'مشاريع تانية', archive_sub: 'شغل أصغر أو مشاريع فريق — من غير صور.',
     repo_note: 'باقي المستودعات على <a href="https://github.com/AhmedTaher2002" target="_blank" rel="noopener">GitHub</a>.',
-    process_kicker: 'طريقة الشغل', process_title: 'بشتغل إزاي', process_sub: 'من أول جلسة لحد ما النظام يشتغل عندك، خطوة بخطوة.',
+    process_kicker: 'التنفيذ', process_title: 'بشتغل إزاي', process_sub: 'من أول جلسة لحد ما النظام يشتغل عندك، خطوة بخطوة.',
     faq_kicker: 'أسئلة', faq_title: 'أسئلة بتتكرر', faq_sub: 'أربع حاجات بيتسألوا في أول كل شغل.',
     contact_kicker: 'تواصل', contact_title: 'كلّمني', contact_sub: 'واتساب أسرع حاجة. ولو حابب اكتب الشغل في الفورم وابعته جاهز.',
-    c_wa: 'واتساب', c_company: 'الشركة', c_mail: 'إيميل', c_mail1: 'إيميل ١', c_mail2: 'إيميل ٢',
+    c_wa: 'واتساب · الرقم ١', c_phone2: 'تليفون · الرقم ٢', c_company: 'الشركة', c_mail: 'إيميل', c_mail1: 'إيميل ١', c_mail2: 'إيميل ٢',
     f_name: 'الاسم', f_name_ph: 'اسمك', f_kind: 'نوع الشغل', f_msg: 'عايز إيه؟',
     f_msg_ph: 'سطر أو اتنين عن الشغل', f_send: 'ابعت على واتساب',
     f_note: 'الرسالة بتتفتح على واتساب جاهزة، وبتتبعت منك إنت.',
@@ -38,27 +53,40 @@ const T = {
   },
   en: {
     team_kicker: 'Team', team_title: 'The people who build these systems', team_sub: 'Everyone here owns a part that actually runs: the code, the interface, the data and the deploy.',
-    nav_team: 'Team',
+    nav_team: 'Team', lamp: 'Lamp', lamp_hint: 'Click the lamp',
+    about_p1: 'I am Ahmed Taher, a full-stack engineer in Cairo. React and Flutter are where most of my work happens, with .NET and SQL behind them. I graduated in 2024 and have been building complete systems since: ERP, point of sale, booking platforms and fleet management.',
+    ai_kicker: 'How I work',
+    ai_title: 'AI agents in the loop, me on the wheel',
+    ai_sub: 'This is the actual process, not a slogan. Every step passes through me before it counts.',
+    ai_step1_t: 'Spec before code',
+    ai_step1_d: 'Who uses the system, what breaks their day, what numbers they are measured on. Nothing gets written until that is clear.',
+    ai_step2_t: 'Agents read, plan and draft',
+    ai_step2_d: 'The agents map the codebase, propose the plan, and write much of the first pass, the documentation and the tests, in parallel.',
+    ai_step3_t: 'I review every line',
+    ai_step3_d: 'Architecture, permissions, data shape and edge cases are my calls. I run the system, break it, and fix what the agents got wrong.',
+    ai_step4_t: 'Tested, documented, handed over',
+    ai_step4_d: 'You get readable code, a README that explains it, and a system I have watched work. Not a demo.',
+    nav_ai: 'How I work',
     nav_about: 'About', nav_stack: 'Stack', nav_projects: 'Projects', nav_process: 'Process', nav_contact: 'Contact',
     eyebrow: 'Cairo · Full-stack developer',
-    hero_index: 'Portfolio — 2026', hero_name_ar: 'أحمد طاهر', hero_role: 'Full-stack software engineer', hero_meta: '.NET · Angular · React · Flutter',
+    hero_index: 'Portfolio — 2026', hero_name_ar: 'أحمد طاهر', hero_role: 'Full-stack engineer, React, Flutter and .NET', hero_meta: 'React · Flutter · .NET · AI agents',
     h1: 'I build the systems <span class="hl">businesses run on</span> every day',
-    lead: '.NET, Angular, React and Flutter — from the database to the last screen.',
+    lead: 'React and Flutter on the front and in mobile, .NET on the server, AI agents in the loop, and a human review before anything ships.',
     cta1: 'See the projects', cta2: 'How I work',
     trust1: '.NET · Angular · React · Flutter', trust2: 'Arabic and English',
     about_kicker: 'About', about_title: 'About me',
     about_p1: "I'm Ahmed Taher, a full-stack software engineer in Cairo. My base is .NET and Angular, with React and Flutter when a project calls for them. I graduated in 2024, and since then I have been building complete systems that people actually run: ERP, point of sale, booking platforms and fleet management.",
-    about_p2: 'I take on any kind of project. I am not tied to one product type, because the tools change and the thinking stays the same: data, permissions, screens and reports people make daily decisions with. I learn the business first — who uses the system, what slows the work down, which numbers you are judged on — and then I write code.',
-    about_p3: 'I use AI agents for analysis, documentation, code generation and tests, and they review my work too. That is what lets me deliver faster without the quality slipping: the speed comes from the tools, the decisions and the final review stay with me.',
+    about_p2: 'I build with AI agents, openly. They read the codebase, draft the plan, and write a large part of the first pass, the docs and the tests. I decide the architecture, review every change and test the system until it behaves. Speed comes from the tools, judgement and responsibility stay with me.',
+    about_p3: 'Business first, always: who uses the system, what stops their work, and which numbers they are judged on. Then the code, in Arabic and English, on the web and on mobile.',
     stack_kicker: 'Stack', stack_title: 'What I work with', stack_sub: 'Everything here is used in a system that is running, not a list on paper.',
     projects_kicker: 'Projects', projects_title: 'Systems I built',
     projects_sub: 'Systems that are actually running. Images come from real builds; some carry demo data.',
     archive_kicker: 'Archive', archive_title: 'More projects', archive_sub: 'Smaller work and team projects, without screenshots.',
     repo_note: 'The rest of the repositories are on <a href="https://github.com/AhmedTaher2002" target="_blank" rel="noopener">GitHub</a>.',
-    process_kicker: 'Process', process_title: 'How I work', process_sub: 'From the first session until the system is running on your side, step by step.',
+    process_kicker: 'Delivery', process_title: 'How I work', process_sub: 'From the first session until the system is running on your side, step by step.',
     faq_kicker: 'FAQ', faq_title: 'Questions I get', faq_sub: 'Four things that come up at the start of every job.',
     contact_kicker: 'Contact', contact_title: 'Talk to me', contact_sub: 'WhatsApp is fastest. Or write the job in the form and send it ready to go.',
-    c_wa: 'WhatsApp', c_company: 'Company', c_mail: 'Email', c_mail1: 'Email 1', c_mail2: 'Email 2',
+    c_wa: 'WhatsApp · number 1', c_phone2: 'Phone · number 2', c_company: 'Company', c_mail: 'Email', c_mail1: 'Email 1', c_mail2: 'Email 2',
     f_name: 'Name', f_name_ph: 'Your name', f_kind: 'Type of work', f_msg: 'What do you need?',
     f_msg_ph: 'A line or two about the job', f_send: 'Send on WhatsApp',
     f_note: 'The message opens in WhatsApp ready to send, from your own number.',
@@ -79,15 +107,15 @@ const ICONS = {
 };
 
 const STACK_CARDS = [
+  { ico: 'web',
+    ar: { t: 'React وواجهات الويب', d: 'React 19 مع Vite وTypeScript في الأساس، وAngular بـ standalone components وsignals وMaterial وTailwind، وi18n عربي/إنجليزي.' },
+    en: { t: 'React and the web', d: 'React 19 with Vite and TypeScript first, plus Angular with standalone components, signals, Material and Tailwind, and Arabic/English i18n.' } },
+  { ico: 'app',
+    ar: { t: 'موبايل بـ Flutter', d: 'Flutter وDart بتطبيقات offline-first، ومعاها نسخة ويب Angular لنفس المنتج.' },
+    en: { t: 'Mobile with Flutter', d: 'Flutter and Dart with offline-first apps, alongside an Angular web build of the same product.' } },
   { ico: 'erp',
     ar: { t: 'باك إند .NET', d: 'ASP.NET Core على .NET 8 و10، EF Core، Clean Architecture، JWT، SignalR، وHangfire للمهام المجدولة، وLaravel/PHP في مشاريع الـ PHP.' },
     en: { t: 'Backend, .NET', d: 'ASP.NET Core on .NET 8 and 10, EF Core, Clean Architecture, JWT, SignalR and Hangfire for scheduled work, plus Laravel/PHP where the project is PHP.' } },
-  { ico: 'web',
-    ar: { t: 'فرونت إند', d: 'Angular بـ standalone components و signals و Material و Tailwind، وReact 19 مع Vite، وTypeScript، وi18n عربي/إنجليزي.' },
-    en: { t: 'Front end', d: 'Angular with standalone components, signals, Material and Tailwind, React 19 with Vite, TypeScript, and Arabic/English i18n.' } },
-  { ico: 'app',
-    ar: { t: 'موبايل', d: 'Flutter وDart بتطبيقات offline-first، ومعاها نسخة ويب Angular لنفس المنتج.' },
-    en: { t: 'Mobile', d: 'Flutter and Dart with offline-first apps, alongside an Angular web build of the same product.' } },
   { ico: 'sub',
     ar: { t: 'داتا وتقارير', d: 'SQL Server وPostgreSQL وMySQL وSQLite، ميجريشنز EF Core، واستعلامات T-SQL للتقارير.' },
     en: { t: 'Data and reporting', d: 'SQL Server, PostgreSQL, MySQL and SQLite, EF Core migrations, and T-SQL for reporting.' } },
@@ -95,29 +123,65 @@ const STACK_CARDS = [
     ar: { t: 'تشغيل ونشر', d: 'Docker وGitHub Actions، ونشر على Cloudflare Pages وVercel وIIS/MonsterASP.' },
     en: { t: 'Running and shipping', d: 'Docker and GitHub Actions, deployed to Cloudflare Pages, Vercel and IIS/MonsterASP.' } },
   { ico: 'web',
-    ar: { t: 'شغل بالـ AI', d: 'AI agents في التحليل والتوثيق وتوليد الكود وكتابة الاختبارات — القرار والمراجعة عليّا.' },
-    en: { t: 'AI in the loop', d: 'AI agents for analysis, documentation, code generation and tests — the decisions and the review stay with me.' } }
+    ar: { t: 'AI في اللوب', d: 'AI agents في التحليل والتخطيط وتوليد الكود وكتابة الاختبارات، والمراجعة والقرار عليّا. مش خيار مخبّي، ده جزء من طريقة الشغل.' },
+    en: { t: 'AI in the loop', d: 'AI agents for analysis, planning, code generation and tests, with the review and the decisions mine. Not a hidden trick, part of the process.' } }
 ];
 
 /* ---------- team ---------- */
-/* Field tags the team covers. Add a key here and any card can use it. */
-const TEAM_TAGS = {
-  code:   { ar: 'Code · باك إند',   en: 'Code · Backend' },
-  ui:     { ar: 'UI · فرونت إند',   en: 'UI · Frontend' },
-  data:   { ar: 'Data · داتا',      en: 'Data · Database' },
-  mobile: { ar: 'Mobile · موبايل',  en: 'Mobile · Flutter' },
-  ops:    { ar: 'Ops · نشر',        en: 'Ops · Deploy' },
-  ai:     { ar: 'AI · أدوات',       en: 'AI · Tooling' }
+/* The fields a developer can own. Add a key here and any card can use it. */
+const TEAM_FIELDS = {
+  code:   { ar: 'Code \u00b7 \u0628\u0627\u0643 \u0625\u0646\u062f',   en: 'Code \u00b7 Backend' },
+  ui:     { ar: 'UI \u00b7 \u0641\u0631\u0648\u0646\u062a \u0625\u0646\u062f',   en: 'UI \u00b7 Frontend' },
+  data:   { ar: 'Data \u00b7 \u062f\u0627\u062a\u0627',      en: 'Data \u00b7 Database' },
+  mobile: { ar: 'Mobile \u00b7 \u0645\u0648\u0628\u0627\u064a\u0644',  en: 'Mobile \u00b7 Flutter' },
+  ops:    { ar: 'Ops \u00b7 \u0646\u0634\u0631',        en: 'Ops \u00b7 Deploy' },
+  ai:     { ar: 'AI \u00b7 \u0623\u062f\u0648\u0627\u062a',       en: 'AI \u00b7 Tooling' }
 };
 
-/* One entry per developer. Add a teammate by adding one line to this array. */
+/* One entry per developer. Add a teammate by adding one entry to this array:
+   { name, role, github, linkedin, fields: [{ k: 'code', work: [{ar,en}, ...] }] } */
 const DEVELOPERS = [
-  { name: { ar: 'أحمد طاهر', en: 'Ahmed Taher' },
+  { name: { ar: '\u0623\u062d\u0645\u062f \u0637\u0627\u0647\u0631', en: 'Ahmed Taher' },
     role: { ar: 'Full-Stack Developer', en: 'Full-Stack Developer' },
-    tags: ['code', 'ui', 'data', 'mobile', 'ops', 'ai'],
     github: 'https://github.com/AhmedTaher2002',
-    linkedin: 'https://www.linkedin.com/in/ahmed-taher-salah/' }
+    linkedin: 'https://www.linkedin.com/in/ahmed-taher-salah/',
+    fields: [
+      { k: 'code', work: [
+        { ar: 'ERP \u0644\u0644\u062a\u062c\u0627\u0631\u0629 \u0648\u0627\u0644\u062a\u0648\u0632\u064a\u0639 \u2014 ASP.NET Core API', en: 'ERP for trading and distribution \u2014 ASP.NET Core API' },
+        { ar: '\u0646\u0638\u0627\u0645 \u0635\u064a\u062f\u0644\u064a\u0629 \u2014 .NET 10 API', en: 'Pharmacy system \u2014 .NET 10 API' },
+        { ar: '\u0645\u0646\u0635\u0629 \u062d\u062c\u0632 \u0627\u0644\u062d\u062c\u0627\u0645\u0629 \u2014 Laravel API', en: 'Hijama booking platform \u2014 Laravel API' },
+        { ar: '\u0633\u0648\u0628\u0631\u0645\u0627\u0631\u0643\u062a \u2014 .NET API', en: 'Supermarket system \u2014 .NET API' }
+      ] },
+      { k: 'ui', work: [
+        { ar: 'ERP \u2014 React 19 \u0648 Vite', en: 'ERP \u2014 React 19 and Vite' },
+        { ar: '\u0645\u0646\u0635\u0629 \u0627\u0644\u062d\u062c\u0627\u0645\u0629 \u2014 React \u0648 TypeScript\u060c \u0639\u0631\u0628\u064a RTL', en: 'Hijama booking \u2014 React and TypeScript, Arabic RTL' },
+        { ar: '\u0627\u0644\u0635\u064a\u062f\u0644\u064a\u0629 \u0648\u0627\u0644\u0633\u0648\u0628\u0631\u0645\u0627\u0631\u0643\u062a \u2014 Angular', en: 'Pharmacy and supermarket \u2014 Angular' }
+      ] },
+      { k: 'data', work: [
+        { ar: 'ERP \u2014 SQL Server\u060c EF Core\u060c \u0642\u064a\u0648\u062f \u0648\u062a\u0642\u0627\u0631\u064a\u0631 \u0645\u0627\u0644\u064a\u0629', en: 'ERP \u2014 SQL Server, EF Core, journal entries and statements' },
+        { ar: '\u0627\u0644\u0635\u064a\u062f\u0644\u064a\u0629 \u2014 SQL Server\u060c \u062a\u0634\u063a\u064a\u0644\u0627\u062a \u0648\u0645\u062e\u0632\u0648\u0646 \u0630\u0631\u0651\u064a', en: 'Pharmacy \u2014 SQL Server, batches and an atomic stock guard' },
+        { ar: '\u0627\u0644\u062d\u062c\u0627\u0645\u0629 \u2014 MySQL', en: 'Hijama booking \u2014 MySQL' }
+      ] },
+      { k: 'mobile', work: [
+        { ar: 'FlowersApp \u2014 \u062a\u0637\u0628\u064a\u0642 \u0645\u062a\u062c\u0631 \u0648\u0631\u062f \u0628\u0627\u0644\u0640 Flutter', en: 'FlowersApp \u2014 flower store app in Flutter' }
+      ] },
+      { k: 'ops', work: [
+        { ar: '\u0646\u0634\u0631 ERP \u0648\u0627\u0644\u0633\u0648\u0628\u0631\u0645\u0627\u0631\u0643\u062a \u2014 Cloudflare Pages\u060c Docker\u060c IIS', en: 'ERP and supermarket deploys \u2014 Cloudflare Pages, Docker, IIS' },
+        { ar: '\u0645\u064a\u0643\u0631\u0648\u0633\u0631\u0641\u0633\u0632 \u2014 API gateway \u0648\u062a\u0634\u063a\u064a\u0644 \u0627\u0644\u062e\u062f\u0645\u0627\u062a', en: 'Microservices \u2014 API gateway and running the services' }
+      ] },
+      { k: 'ai', work: [
+        { ar: '\u0646\u0638\u0627\u0645 \u0627\u0644\u062a\u0633\u0648\u064a\u0642 \u2014 \u0628\u0648\u062f\u0632 AI \u0648\u0628\u0648\u0627\u0628\u0629 \u0645\u0648\u0627\u0641\u0642\u0629', en: 'Marketing system \u2014 AI pods and an approval gate' },
+        { ar: 'AI Job Hunter \u2014 \u062a\u062d\u0644\u064a\u0644 \u0648\u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0648\u0638\u0627\u0626\u0641', en: 'AI Job Hunter \u2014 matching and scoring roles' }
+      ] }
+    ] }
 ];
+
+AI_COPY.ar = T.ar; AI_COPY.en = T.en;
+
+const AI_STEPS = [1, 2, 3, 4].map((n) => ({
+  ar: { t: AI_COPY.ar['ai_step' + n + '_t'], d: AI_COPY.ar['ai_step' + n + '_d'] },
+  en: { t: AI_COPY.en['ai_step' + n + '_t'], d: AI_COPY.en['ai_step' + n + '_d'] }
+}));
 
 const GRAD_YEAR = 2024;
 const yearsValue = () => {
@@ -292,6 +356,7 @@ const KINDS = [
 
 const SOCIALS = [
   { cls: 'wa', name: 'WhatsApp', val: '+20 114 378 8004', url: 'https://wa.me/201143788004' },
+  { cls: 'wa', name: 'Phone 2', val: '+20 109 631 8125', url: 'tel:+201096318125' },
   { cls: 'mail', name: 'Email 1', val: 'ahmed.taher.salah.1@gmail.com', url: 'mailto:ahmed.taher.salah.1@gmail.com' },
   { cls: 'mail', name: 'Email 2', val: 'ahmedtaheersalah@gmail.com', url: 'mailto:ahmedtaheersalah@gmail.com' },
   { cls: 'li', name: 'LinkedIn', val: 'in/ahmed-taher-salah', url: 'https://www.linkedin.com/in/ahmed-taher-salah/' },
@@ -376,11 +441,16 @@ function renderArchive(l) {
 function renderTeam(l) {
   const grid = document.getElementById('team-grid');
   if (!grid) return;
+  grid.dataset.count = String(DEVELOPERS.length);
   grid.innerHTML = DEVELOPERS.map((d, i) => {
     const initials = (d.name[l] || d.name.en).split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('');
-    const tags = (d.tags || []).map((k) => {
-      const t = TEAM_TAGS[k];
-      return t ? `<span class="ttag" data-k="${k}">${esc(t[l])}</span>` : '';
+    const fields = (d.fields || []).map((f) => {
+      const meta = TEAM_FIELDS[f.k] || { ar: f.k, en: f.k };
+      const work = (f.work || []).map((w) => `<li>${esc(w[l] || w.en)}</li>`).join('');
+      return `<div class="tfield">
+        <h4 class="tfield-h">${esc(meta[l] || meta.en)}</h4>
+        <ul class="twork">${work}</ul>
+      </div>`;
     }).join('');
     const links = [
       d.github ? `<a href="${d.github}" target="_blank" rel="noopener">GitHub</a>` : '',
@@ -396,9 +466,20 @@ function renderTeam(l) {
         </div>
         ${links ? `<div class="tlinks">${links}</div>` : ''}
       </div>
-      <div class="ttags">${tags}</div>
+      <div class="tfields">${fields}</div>
     </article>`;
   }).join('');
+}
+
+function renderAi(l) {
+  const grid = document.getElementById('ai-steps');
+  if (!grid) return;
+  grid.innerHTML = AI_STEPS.map((s, i) => `
+    <article class="step reveal" style="--i:${i}">
+      <p class="n">0${i + 1}</p>
+      <h3>${esc(s[l].t)}</h3>
+      <p>${esc(s[l].d)}</p>
+    </article>`).join('');
 }
 
 function renderSteps(l) {
@@ -452,7 +533,15 @@ function setMeta(dict, l) {
   set('meta[name="twitter:title"]', 'content', dict.title);
   set('meta[name="twitter:description"]', 'content', dict.desc);
   const canon = document.querySelector('link[rel="canonical"]');
-  if (canon) canon.setAttribute('href', SITE + (l === 'en' ? '?lang=en' : ''));
+  if (canon) canon.setAttribute('href', SITE + (l === 'ar' ? '?lang=ar' : ''));
+  const alt = { ar: '?lang=ar', en: '' };
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => {
+    const k = el.getAttribute('hreflang');
+    if (k === 'x-default') el.setAttribute('href', SITE);
+    else if (alt[k] != null) el.setAttribute('href', SITE + alt[k]);
+  });
+  const og = document.querySelector('meta[property="og:url"]');
+  if (og) og.setAttribute('content', SITE + (l === 'ar' ? '?lang=ar' : ''));
 }
 
 /* contact form: builds the message and opens WhatsApp with it; nothing is sent from the page */
@@ -497,6 +586,7 @@ function render(l) {
   document.querySelectorAll('.langbtn').forEach((b) => { b.textContent = l === 'ar' ? 'EN' : 'عربي'; });
   renderTicker();
   renderHeroStrip(l);
+  renderAi(l);
   renderStack(l);
   renderTeam(l);
   renderProjects(l);
@@ -561,8 +651,8 @@ function wire() {
 
 document.querySelectorAll('.langbtn').forEach((b) => b.addEventListener('click', () => render(lang === 'ar' ? 'en' : 'ar')));
 
-let start = 'ar';
-try { start = localStorage.getItem('at-lang') || 'ar'; } catch (e) {}
+let start = 'en';
+try { start = localStorage.getItem('at-lang') || 'en'; } catch (e) {}
 try {
   const q = new URLSearchParams(location.search).get('lang');
   if (q === 'ar' || q === 'en') start = q;
@@ -585,11 +675,33 @@ function applyTheme(mode, save) {
   document.documentElement.dataset.theme = r;
   document.documentElement.dataset.themeMode = mode;
   themeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+  syncLampBtn();
   if (save) { try { localStorage.setItem('ds-theme', mode); } catch (e) {} }
   window.dispatchEvent(new CustomEvent('ds-theme', { detail: { light: r === 'light', mode } }));
 }
 applyTheme(themeMode, false);
 themeBtns.forEach((b) => b.addEventListener('click', () => { themeMode = b.dataset.mode; applyTheme(themeMode, true); }));
+/* the hero lamp drives the same switch */
+window.__setTheme = (mode) => { if (mode !== 'dark' && mode !== 'light') return; themeMode = mode; applyTheme(mode, true); };
+function syncLampBtn() {
+  const b = document.getElementById('lamp-btn');
+  if (!b) return;
+  const on = document.documentElement.dataset.theme === 'light';
+  b.setAttribute('aria-pressed', String(on));
+  b.setAttribute('aria-label', on ? 'Turn the desk lamp off' : 'Turn the desk lamp on');
+}
+function wireLampBtn() {
+  const b = document.getElementById('lamp-btn');
+  if (!b || b.dataset.wired) return;
+  b.dataset.wired = '1';
+  b.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    themeMode = next;
+    applyTheme(next, true);
+  });
+}
+wireLampBtn();
+syncLampBtn();
 if (sysLight) {
   const onSys = () => { if (themeMode === 'auto') applyTheme('auto', false); };
   if (sysLight.addEventListener) sysLight.addEventListener('change', onSys); else if (sysLight.addListener) sysLight.addListener(onSys);
