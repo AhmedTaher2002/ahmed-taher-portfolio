@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أحمد طاهر — Full-Stack Developer</title>
+<meta name="description" content="أحمد طاهر — مطوّر Full-Stack من القاهرة. .NET و Angular و React و Flutter. أنظمة ERP ونقاط بيع ومنصات حجز وإدارة أسطول.">
+<script>
+(function(){
+  try{
+    var q = '';
+    try { q = new URLSearchParams(location.search).get('theme') || ''; } catch (e) {}
+    var mode = (q === 'dark' || q === 'light') ? q : (localStorage.getItem('ds-theme') || 'auto');
+    var lightSys = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    var light = mode === 'light' || (mode === 'auto' && lightSys);
+    document.documentElement.dataset.theme = light ? 'light' : 'dark';
+    document.documentElement.dataset.themeMode = mode;
+  }catch(e){}
+})();
+</script>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#04050a">
+<link rel="canonical" href="https://ahmed-taher-full-stack.pages.dev/">
+<link rel="alternate" hreflang="ar" href="https://ahmed-taher-full-stack.pages.dev/">
+<link rel="alternate" hreflang="en" href="https://ahmed-taher-full-stack.pages.dev/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://ahmed-taher-full-stack.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ahmed Taher">
+<meta property="og:url" content="https://ahmed-taher-full-stack.pages.dev/">
+<meta property="og:title" content="أحمد طاهر — Full-Stack Developer">
+<meta property="og:description" content="مطوّر Full-Stack من القاهرة: .NET و Angular و React و Flutter. أنظمة إدارة وERP ونقاط بيع ومنصات حجز.">
+<meta property="og:image" content="https://ahmed-taher-full-stack.pages.dev/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="أحمد طاهر — Full-Stack Developer">
+<meta name="twitter:description" content="مطوّر Full-Stack من القاهرة: .NET و Angular و React و Flutter.">
+<meta name="twitter:image" content="https://ahmed-taher-full-stack.pages.dev/assets/og.jpg">
+<link rel="stylesheet" href="fonts/readex.css">
+<link rel="stylesheet" href="fonts/plexar.css">
+<link rel="stylesheet" href="fonts/plexmono.css">
+<link rel="stylesheet" href="fonts/google.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sections.css">
+<link rel="stylesheet" href="personal.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Ahmed Taher">
+    <span class="mark" aria-hidden="true"></span>
+    <b>AHMED</b><span class="dim">TAHER</span>
+  </a>
+  <nav class="menu">
+    <a href="#about" data-i18n="nav_about">نبذة</a>
+    <a href="#stack" data-i18n="nav_stack">الستاك</a>
+    <a href="#projects" data-i18n="nav_projects">المشاريع</a>
+    <a href="#process" data-i18n="nav_process">طريقة الشغل</a>
+    <a href="#contact" data-i18n="nav_contact">تواصل</a>
+  </nav>
+  <div class="ctrls">
+    <div class="theme" role="group" aria-label="Theme">
+      <button type="button" data-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
+      <button type="button" data-mode="light" aria-pressed="false" aria-label="Light" title="Light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.4 12H2.2M21.8 12h-2.2M6.3 6.3 4.8 4.8M19.2 19.2l-1.5-1.5M17.7 6.3l1.5-1.5M4.8 19.2l1.5-1.5"/></svg></button>
+      <button type="button" data-mode="auto" aria-pressed="true" aria-label="Automatic" title="Automatic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 3.6a8.4 8.4 0 0 0 0 16.8Z" fill="currentColor" stroke="none"/></svg></button>
+    </div>
+    <button class="lang langbtn" id="lang" type="button" aria-label="Switch language">EN</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="hero-in">
+      <p class="hero-index"><i aria-hidden="true"></i><span data-i18n="hero_index">PORTFOLIO — 2026</span></p>
+      <h1 class="hero-name">
+        <span class="latin">AHMED TAHER</span>
+        <span class="arabic" data-i18n="hero_name_ar">أحمد طاهر</span>
+      </h1>
+      <p class="hero-role"><span data-i18n="hero_role">Full-stack software engineer</span><i aria-hidden="true"></i><span class="dim" data-i18n="hero_meta">.NET · Angular · React · Flutter</span></p>
+      <p class="hero-lead" data-i18n="lead">.NET و Angular و React و Flutter — من الداتابيز لآخر شاشة.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#projects"><span data-i18n="cta1">شوف المشاريع</span></a>
+        <a class="tlink" href="#process" data-i18n="cta2">طريقة شغلي</a>
+      </div>
+    </div>
+    <div class="hero-strip" id="hero-strip"></div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="kicker"><span>01</span> <span data-i18n="about_kicker">نبذة</span></p>
+        <h2 data-i18n="about_title">عني</h2>
+      </div>
+      <div class="about">
+        <div class="about-text reveal">
+          <p class="lead-p" data-i18n="about_p1"></p>
+          <p data-i18n="about_p2"></p>
+          <p data-i18n="about_p3"></p>
+        </div>
+        <div class="about-stats" id="about-stats"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="stack">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="kicker"><span>02</span> <span data-i18n="stack_kicker">الستاك</span></p>
+        <h2 data-i18n="stack_title">اللي بشتغل بيه</h2>
+        <p class="sub" data-i18n="stack_sub">كل حاجة هنا مستخدمة في مشروع شغال، مش قايمة على ورق.</p>
+      </div>
+      <div class="svc-grid" id="stack-grid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="projects">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="kicker"><span>03</span> <span data-i18n="projects_kicker">المشاريع</span></p>
+        <h2 data-i18n="projects_title">أنظمة بنيتها</h2>
+        <p class="sub" data-i18n="projects_sub">أنظمة شغالة فعلاً. الصور من نسخ حقيقية، والبيانات في بعضها تجريبية.</p>
+      </div>
+      <div class="cards" id="proj-grid"></div>
+
+      <div class="sechead" style="margin-top:64px">
+        <p class="kicker"><span data-i18n="archive_kicker">الأرشيف</span></p>
+        <h2 data-i18n="archive_title">مشاريع تانية</h2>
+        <p class="sub" data-i18n="archive_sub">شغل أصغر أو مشاريع فريق — من غير صور.</p>
+      </div>
+      <div class="rows" id="more-grid"></div>
+      <p class="repo-note" data-i18n-html="repo_note"></p>
+    </div>
+  </section>
+
+  <section class="sec" id="process">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="kicker"><span>04</span> <span data-i18n="process_kicker">طريقة الشغل</span></p>
+        <h2 data-i18n="process_title">بشتغل إزاي</h2>
+        <p class="sub" data-i18n="process_sub">من أول جلسة لحد ما النظام يشتغل عندك، خطوة بخطوة.</p>
+      </div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="kicker"><span>05</span> <span data-i18n="faq_kicker">أسئلة</span></p>
+        <h2 data-i18n="faq_title">أسئلة بتتكرر</h2>
+        <p class="sub" data-i18n="faq_sub">أربع حاجات بيتسألوا في أول كل شغل.</p>
+      </div>
+      <div class="faqs reveal" id="faqs"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="kicker"><span>06</span> <span data-i18n="contact_kicker">تواصل</span></p>
+        <h2 data-i18n="contact_title">كلّمني</h2>
+        <p class="sub" data-i18n="contact_sub">واتساب أسرع حاجة. ولو حابب اكتب الشغل في الفورم وابعته جاهز.</p>
+      </div>
+
+      <div class="contact">
+        <div class="cside">
+          <a class="cbig reveal" href="https://wa.me/201143788004" target="_blank" rel="noopener">
+            <span class="ci"><svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.22 3.07c.15.2 2.09 3.2 5.07 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9a11.82 11.82 0 0 0-3.48-8.4"/></svg></span>
+            <span><b data-i18n="c_wa">واتساب</b><em>+20 114 378 8004</em></span>
+          </a>
+          <a class="cline reveal" style="--i:1" href="mailto:ahmed.taher.salah.1@gmail.com">
+            <span data-i18n="c_mail1">إيميل ١</span><b>ahmed.taher.salah.1@gmail.com</b>
+          </a>
+          <a class="cline reveal" style="--i:1" href="mailto:ahmedtaheersalah@gmail.com">
+            <span data-i18n="c_mail2">إيميل ٢</span><b>ahmedtaheersalah@gmail.com</b>
+          </a>
+          <a class="cline reveal" style="--i:2" href="https://www.linkedin.com/in/ahmed-taher-salah/" target="_blank" rel="noopener">
+            <span>LinkedIn</span><b>in/ahmed-taher-salah</b>
+          </a>
+          <a class="cline reveal" style="--i:3" href="https://github.com/AhmedTaher2002" target="_blank" rel="noopener">
+            <span>GitHub</span><b>AhmedTaher2002</b>
+          </a>
+          <a class="cline reveal" style="--i:4" href="https://devsquad-solutions.pages.dev" target="_blank" rel="noopener">
+            <span data-i18n="c_company">الشركة</span><b>DEV-Squad Solutions</b>
+          </a>
+          <!-- PLACEHOLDER: CV download line goes here once he sends a PDF -->
+        </div>
+
+        <form class="cform reveal" id="cform" novalidate>
+          <div class="frow">
+            <label for="cname" data-i18n="f_name">الاسم</label>
+            <input id="cname" name="name" type="text" autocomplete="name" data-i18n-ph="f_name_ph" placeholder="اسمك">
+          </div>
+          <div class="frow">
+            <label for="ckind" data-i18n="f_kind">نوع الشغل</label>
+            <select id="ckind" name="kind"></select>
+          </div>
+          <div class="frow">
+            <label for="cmsg" data-i18n="f_msg">عايز إيه؟</label>
+            <textarea id="cmsg" name="msg" rows="3" data-i18n-ph="f_msg_ph" placeholder="سطر أو اتنين عن الشغل"></textarea>
+          </div>
+          <button class="btn csubmit" type="submit"><span data-i18n="f_send">ابعت على واتساب</span></button>
+          <p class="fnote" data-i18n="f_note">الرسالة بتتفتح على واتساب جاهزة، وبتتبعت منك إنت.</p>
+        </form>
+      </div>
+
+      <div class="socials" id="socials"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="Ahmed Taher">
+          <span class="mark" aria-hidden="true"></span>
+          <b>AHMED</b><span class="dim">TAHER</span>
+        </a>
+        <p class="foot-line" data-i18n="foot_line">مطوّر Full-Stack — أنظمة إدارة وERP ونقاط بيع ومنصات حجز، عربي وإنجليزي.</p>
+      </div>
+
+      <nav class="foot-col" aria-label="Sections">
+        <p class="foot-h" data-i18n="foot_sec">الموقع</p>
+        <a href="#about" data-i18n="nav_about">نبذة</a>
+        <a href="#stack" data-i18n="nav_stack">الستاك</a>
+        <a href="#projects" data-i18n="nav_projects">المشاريع</a>
+        <a href="#process" data-i18n="nav_process">طريقة الشغل</a>
+        <a href="#contact" data-i18n="nav_contact">تواصل</a>
+      </nav>
+
+      <div class="foot-col">
+        <p class="foot-h" data-i18n="foot_follow">تابعني</p>
+        <a href="https://wa.me/201143788004" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.linkedin.com/in/ahmed-taher-salah/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/AhmedTaher2002" target="_blank" rel="noopener">GitHub</a>
+      </div>
+
+      <div class="foot-col">
+        <p class="foot-h" data-i18n="foot_talk">كلّمني</p>
+        <a href="https://wa.me/201143788004" target="_blank" rel="noopener"><span class="k" data-i18n="foot_wa">واتساب</span><span dir="ltr">+20 114 378 8004</span></a>
+        <a href="mailto:ahmed.taher.salah.1@gmail.com"><span class="k" data-i18n="c_mail1">إيميل ١</span><span dir="ltr">ahmed.taher.salah.1@gmail.com</span></a>
+        <a href="mailto:ahmedtaheersalah@gmail.com"><span class="k" data-i18n="c_mail2">إيميل ٢</span><span dir="ltr">ahmedtaheersalah@gmail.com</span></a>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <div class="ctrls foot-ctrls">
+        <div class="theme" role="group" aria-label="Theme">
+          <button type="button" data-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
+          <button type="button" data-mode="light" aria-pressed="false" aria-label="Light" title="Light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.4 12H2.2M21.8 12h-2.2M6.3 6.3 4.8 4.8M19.2 19.2l-1.5-1.5M17.7 6.3l1.5-1.5M4.8 19.2l1.5-1.5"/></svg></button>
+          <button type="button" data-mode="auto" aria-pressed="true" aria-label="Automatic" title="Automatic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 3.6a8.4 8.4 0 0 0 0 16.8Z" fill="currentColor" stroke="none"/></svg></button>
+        </div>
+        <button class="lang langbtn" type="button" aria-label="Switch language">EN</button>
+      </div>
+      <div class="foot-meta">
+        <span>© 2026 Ahmed Taher</span>
+        <span data-i18n="foot_city">القاهرة، مصر</span>
+        <span class="foot-built" data-i18n="foot_note">Full-Stack Developer</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
