@@ -429,7 +429,7 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
     centre.rotation.x = -0.045;
     group.add(centre);
 
-    const left = makeMonitor(1.32, 0.82, './assets/shots/screen-erp.jpg');
+    const left = makeMonitor(1.32, 0.82, './assets/shots/screen-erp-dash.jpg');
     left.position.set(-1.62, 0.82, 0.08);
     left.rotation.set(-0.05, 0.42, 0.02);
     group.add(left);
