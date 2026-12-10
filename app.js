@@ -4,6 +4,8 @@ const SITE = 'https://ahmed-taher-full-stack.pages.dev/';
 
 const T = {
   ar: {
+    team_kicker: 'الفريق', team_title: 'اللي بيبني الأنظمة دي', team_sub: 'كل واحد في الفريق مسؤول عن جزء شغال فعلاً: الكود، الواجهة، الداتا، والنشر.',
+    nav_team: 'الفريق',
     nav_about: 'نبذة', nav_stack: 'الستاك', nav_projects: 'المشاريع', nav_process: 'طريقة الشغل', nav_contact: 'تواصل',
     eyebrow: 'القاهرة · Full-Stack Developer',
     hero_index: 'بورتفوليو — 2026', hero_name_ar: 'أحمد طاهر', hero_role: 'مهندس برمجيات Full-Stack', hero_meta: '.NET · Angular · React · Flutter',
@@ -35,6 +37,8 @@ const T = {
     desc: 'أحمد طاهر — مطوّر Full-Stack من القاهرة. .NET و Angular و React و Flutter. أنظمة ERP ونقاط بيع ومنصات حجز وإدارة أسطول.'
   },
   en: {
+    team_kicker: 'Team', team_title: 'The people who build these systems', team_sub: 'Everyone here owns a part that actually runs: the code, the interface, the data and the deploy.',
+    nav_team: 'Team',
     nav_about: 'About', nav_stack: 'Stack', nav_projects: 'Projects', nav_process: 'Process', nav_contact: 'Contact',
     eyebrow: 'Cairo · Full-stack developer',
     hero_index: 'Portfolio — 2026', hero_name_ar: 'أحمد طاهر', hero_role: 'Full-stack software engineer', hero_meta: '.NET · Angular · React · Flutter',
@@ -93,6 +97,26 @@ const STACK_CARDS = [
   { ico: 'web',
     ar: { t: 'شغل بالـ AI', d: 'AI agents في التحليل والتوثيق وتوليد الكود وكتابة الاختبارات — القرار والمراجعة عليّا.' },
     en: { t: 'AI in the loop', d: 'AI agents for analysis, documentation, code generation and tests — the decisions and the review stay with me.' } }
+];
+
+/* ---------- team ---------- */
+/* Field tags the team covers. Add a key here and any card can use it. */
+const TEAM_TAGS = {
+  code:   { ar: 'Code · باك إند',   en: 'Code · Backend' },
+  ui:     { ar: 'UI · فرونت إند',   en: 'UI · Frontend' },
+  data:   { ar: 'Data · داتا',      en: 'Data · Database' },
+  mobile: { ar: 'Mobile · موبايل',  en: 'Mobile · Flutter' },
+  ops:    { ar: 'Ops · نشر',        en: 'Ops · Deploy' },
+  ai:     { ar: 'AI · أدوات',       en: 'AI · Tooling' }
+};
+
+/* One entry per developer. Add a teammate by adding one line to this array. */
+const DEVELOPERS = [
+  { name: { ar: 'أحمد طاهر', en: 'Ahmed Taher' },
+    role: { ar: 'Full-Stack Developer', en: 'Full-Stack Developer' },
+    tags: ['code', 'ui', 'data', 'mobile', 'ops', 'ai'],
+    github: 'https://github.com/AhmedTaher2002',
+    linkedin: 'https://www.linkedin.com/in/ahmed-taher-salah/' }
 ];
 
 const GRAD_YEAR = 2024;
@@ -349,6 +373,34 @@ function renderArchive(l) {
     </article>`).join('');
 }
 
+function renderTeam(l) {
+  const grid = document.getElementById('team-grid');
+  if (!grid) return;
+  grid.innerHTML = DEVELOPERS.map((d, i) => {
+    const initials = (d.name[l] || d.name.en).split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('');
+    const tags = (d.tags || []).map((k) => {
+      const t = TEAM_TAGS[k];
+      return t ? `<span class="ttag" data-k="${k}">${esc(t[l])}</span>` : '';
+    }).join('');
+    const links = [
+      d.github ? `<a href="${d.github}" target="_blank" rel="noopener">GitHub</a>` : '',
+      d.linkedin ? `<a href="${d.linkedin}" target="_blank" rel="noopener">LinkedIn</a>` : ''
+    ].filter(Boolean).join('');
+    return `
+    <article class="tcard reveal" style="--i:${i}">
+      <div class="ttop">
+        <div class="tava" aria-hidden="true">${esc(initials)}</div>
+        <div class="tmeta">
+          <h3 class="tname">${esc(d.name[l] || d.name.en)}</h3>
+          <p class="trole">${esc(d.role[l] || d.role.en)}</p>
+        </div>
+        ${links ? `<div class="tlinks">${links}</div>` : ''}
+      </div>
+      <div class="ttags">${tags}</div>
+    </article>`;
+  }).join('');
+}
+
 function renderSteps(l) {
   document.getElementById('steps').innerHTML = STEPS.map((s, i) => `
     <article class="step reveal" style="--i:${i}">
@@ -446,6 +498,7 @@ function render(l) {
   renderTicker();
   renderHeroStrip(l);
   renderStack(l);
+  renderTeam(l);
   renderProjects(l);
   renderArchive(l);
   renderSteps(l);

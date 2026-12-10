@@ -1,10 +1,5 @@
-# Cloudflare Wrangler local state
-.wrangler/
-
-# OS and editor noise
 .DS_Store
 Thumbs.db
-*.swp
-
-# Logs
 *.log
+node_modules/
+.wrangler/

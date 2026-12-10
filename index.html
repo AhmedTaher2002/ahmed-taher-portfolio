@@ -73,6 +73,8 @@
 
 <main id="top">
   <section class="hero" id="hero">
+    <canvas class="hero-scene" id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-fallback" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="hero-in">
       <p class="hero-index"><i aria-hidden="true"></i><span data-i18n="hero_index">PORTFOLIO — 2026</span></p>
       <h1 class="hero-name">
@@ -137,6 +139,17 @@
       </div>
       <div class="rows" id="more-grid"></div>
       <p class="repo-note" data-i18n-html="repo_note"></p>
+    </div>
+  </section>
+
+  <section class="sec" id="team">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="kicker"><span data-i18n="team_kicker">الفريق</span></p>
+        <h2 data-i18n="team_title">اللي بيبني الأنظمة دي</h2>
+        <p class="sub" data-i18n="team_sub">كل واحد في الفريق مسؤول عن جزء شغال فعلاً: الكود، الواجهة، الداتا، والنشر.</p>
+      </div>
+      <div class="team-grid" id="team-grid"></div>
     </div>
   </section>
 
@@ -233,6 +246,7 @@
         <a href="#about" data-i18n="nav_about">نبذة</a>
         <a href="#stack" data-i18n="nav_stack">الستاك</a>
         <a href="#projects" data-i18n="nav_projects">المشاريع</a>
+        <a href="#team" data-i18n="nav_team">الفريق</a>
         <a href="#process" data-i18n="nav_process">طريقة الشغل</a>
         <a href="#contact" data-i18n="nav_contact">تواصل</a>
       </nav>
@@ -271,5 +285,6 @@
 </footer>
 
 <script src="app.js" defer></script>
+<script src="scene3d.js" defer></script>
 </body>
 </html>
