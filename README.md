@@ -8,6 +8,8 @@ My personal site: a static, bilingual (Arabic / English) portfolio for my work a
 
 - Project cards for the systems I have actually built and deployed: ERP, point of sale, pharmacy and supermarket management, hotel reservations, online examinations, fleet management and a microservices platform.
 - A short "about" section in my own voice, in Arabic and English.
+- A Developers section, one card per person with the fields they cover (code, UI, data, mobile, ops, AI), built from a single array in `app.js`.
+- A 3D scene in the hero: an amber constellation of polyhedra over a dust field, loaded only when it is on screen and replaced by a static fallback on phones and for reduced motion.
 - Years of experience counted from my 2024 graduation, so the number updates itself.
 - Dark and light themes, and an Arabic / English toggle that flips the page direction and the metadata.
 - Contact links: two email addresses, LinkedIn, GitHub and WhatsApp.
@@ -25,6 +27,8 @@ Plain HTML, CSS and JavaScript. Fonts are self-hosted (Space Grotesk and Alexand
 | `style.css` | Base layout and theme tokens |
 | `sections.css` | Section-level layout |
 | `personal.css` | The visual identity layer: colour, type, spacing |
+| `scene3d.js` | The hero 3D scene: amber constellation, lazily loaded, skipped for reduced motion and small screens |
+| `assets/vendor/` | three.js, self-hosted so the page fetches nothing from a CDN |
 | `assets/` | Screenshots of the live systems, favicon, social preview image |
 | `fonts/` | Self-hosted woff2 files |
 | `robots.txt`, `sitemap.xml` | Search engine files |
