@@ -730,12 +730,14 @@ syncLampBtn();
 const fbVideo = document.getElementById('fb-video');
 const fbWrap = document.querySelector('.hero-fallback');
 const reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+const fbConn = navigator.connection || navigator.mozConnection || {};
 const FB_LOOP = { dark: 'assets/shots/scene-loop-dark.mp4', light: 'assets/shots/scene-loop-light.mp4' };
 const FB_POSTER = { dark: 'assets/shots/scene-dark.jpg', light: 'assets/shots/scene-light.jpg' };
 function fbTheme() { return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; }
 function fbWanted() {
   if (!fbVideo || !fbWrap) return false;
   if (reduceMotion && reduceMotion.matches) return false;
+  if (fbConn.saveData) return false;
   if (lampOn === false) return false;
   return window.innerWidth < 760;
 }
