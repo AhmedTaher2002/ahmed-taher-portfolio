@@ -11,6 +11,18 @@ const conn = navigator.connection || navigator.mozConnection || {};
 const QS = new URLSearchParams(location.search);
 const CINE = QS.has('render');
 const CYC = parseFloat(QS.get('cycle')) || 12;
+/* render mode (?render) draws exact frames for the hero video, so the scattered props come from a
+   fixed seed instead of Math.random: every capture pass lays the desk out the same way */
+let rndSeed = (parseInt(QS.get('seed') || '20261211', 10) >>> 0);
+const nativeRandom = Math.random;
+const rnd = () => {
+  if (!CINE) return nativeRandom();
+  rndSeed = (rndSeed + 0x6d2b79f5) >>> 0;
+  let x = rndSeed;
+  x = Math.imul(x ^ (x >>> 15), x | 1);
+  x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
+  return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+};
 if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData && window.innerWidth >= 760))) {
   let started = false;
 
@@ -671,11 +683,11 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
     const satellites = [];
     for (let i = 0; i < 16; i++) {
       const m = new THREE.Mesh(shapes[i % shapes.length], satMat);
-      const a = Math.random() * Math.PI * 2;
-      const r = 2.2 + Math.random() * 2.1;
-      m.position.set(Math.cos(a) * r + 0.9, 0.3 + Math.random() * 1.8, Math.sin(a) * r * 0.45 - 0.4);
-      m.rotation.set(Math.random() * 3, Math.random() * 3, 0);
-      m.userData = { a, r, y: m.position.y, sp: 0.05 + Math.random() * 0.12, rs: 0.3 + Math.random() * 0.6 };
+      const a = rnd() * Math.PI * 2;
+      const r = 2.2 + rnd() * 2.1;
+      m.position.set(Math.cos(a) * r + 0.9, 0.3 + rnd() * 1.8, Math.sin(a) * r * 0.45 - 0.4);
+      m.rotation.set(rnd() * 3, rnd() * 3, 0);
+      m.userData = { a, r, y: m.position.y, sp: 0.05 + rnd() * 0.12, rs: 0.3 + rnd() * 0.6 };
       group.add(m);
       satellites.push(m);
     }
@@ -683,9 +695,9 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
     const N = 220;
     const pos = new Float32Array(N * 3);
     for (let i = 0; i < N; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 11;
-      pos[i * 3 + 1] = Math.random() * 4.4 - 0.4;
-      pos[i * 3 + 2] = Math.random() * 4 - 2.4;
+      pos[i * 3] = (rnd() - 0.5) * 11;
+      pos[i * 3 + 1] = rnd() * 4.4 - 0.4;
+      pos[i * 3 + 2] = rnd() * 4 - 2.4;
     }
     const dust = new THREE.Points(
       new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(pos, 3)),
@@ -811,7 +823,7 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
         ? 1 + Math.sin((2 * Math.PI * 3 * t) / CYC) * 0.035 + Math.sin((2 * Math.PI * 7 * t) / CYC) * 0.015
         : 1 + Math.sin(t * 2.1) * 0.03 + Math.sin(t * 5.3) * 0.015;
       const lampTarget = lampOn ? (isLight() ? 0.8 : 1) : 0;
-      lampMix = CINE ? 1 : lampMix + (lampTarget - lampMix) * Math.min(1, dt * 7);
+      lampMix = CINE ? (lampOn ? lampTarget : 0) : lampMix + (lampTarget - lampMix) * Math.min(1, dt * 7);
       const lampPeak = isLight() ? 20 : 34;
       lampLight.intensity = lampPeak * lampMix * flicker;
       glow.material.opacity = 0.72 * lampMix * (CINE ? (0.95 + Math.sin((2 * Math.PI * 3 * t) / CYC) * 0.05) : (0.95 + Math.sin(t * 2.1) * 0.05));
@@ -828,7 +840,7 @@ if (canvas && hero && (CINE || (!(reduce && reduce.matches) && !conn.saveData &&
       for (const m of satellites) {
         const d = m.userData;
         const a = d.a + (CINE ? t * (2 * Math.PI / CYC) * (1 + (d.sp > 0.11 ? 1 : 0)) : t * d.sp);
-        m.position.set(Math.cos(a) * d.r + 0.9, d.y + Math.sin(t * 0.45 + d.a) * 0.18, Math.sin(a) * d.r * 0.45 - 0.4);
+        m.position.set(Math.cos(a) * d.r + 0.9, d.y + Math.sin((CINE ? (2 * Math.PI * t) / CYC : t * 0.45) + d.a) * 0.18, Math.sin(a) * d.r * 0.45 - 0.4);
         m.rotation.x += 0.003 * d.rs;
         m.rotation.y += 0.004 * d.rs;
       }

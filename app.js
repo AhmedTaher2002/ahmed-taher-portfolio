@@ -722,3 +722,49 @@ wireLampBtn();
 wireFallbackLamp();
 syncLampBtn();
 
+/* ---------- the phone hero: the same scene as a 12 s loop ----------
+   Below 760px the 3D scene never runs, so the still banner gets a video of the identical desk:
+   same lamp, same amber, one 12 second cycle, small enough to load like an image. It only shows
+   while it is actually playing, so the still is always there behind it: reduced motion, the lamp
+   switched off, a phone that blocks autoplay or a file that fails all leave the stills in place. */
+const fbVideo = document.getElementById('fb-video');
+const fbWrap = document.querySelector('.hero-fallback');
+const reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+const FB_LOOP = { dark: 'assets/shots/scene-loop-dark.mp4', light: 'assets/shots/scene-loop-light.mp4' };
+const FB_POSTER = { dark: 'assets/shots/scene-dark.jpg', light: 'assets/shots/scene-light.jpg' };
+function fbTheme() { return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; }
+function fbWanted() {
+  if (!fbVideo || !fbWrap) return false;
+  if (reduceMotion && reduceMotion.matches) return false;
+  if (lampOn === false) return false;
+  return window.innerWidth < 760;
+}
+function syncHeroLoop() {
+  if (!fbVideo || !fbWrap) return;
+  if (!fbWanted()) {
+    fbWrap.classList.remove('fb-loop');
+    try { fbVideo.pause(); } catch (e) {}
+    return;
+  }
+  const theme = fbTheme();
+  if (fbVideo.dataset.loopTheme !== theme) {
+    fbVideo.dataset.loopTheme = theme;
+    fbVideo.poster = FB_POSTER[theme];
+    fbVideo.src = FB_LOOP[theme];
+    try { fbVideo.load(); } catch (e) {}
+  }
+  const p = fbVideo.play();
+  if (p && p.catch) p.catch(() => { fbWrap.classList.remove('fb-loop'); });
+}
+if (fbVideo && fbWrap) {
+  fbVideo.addEventListener('playing', () => { if (fbWanted()) fbWrap.classList.add('fb-loop'); });
+  fbVideo.addEventListener('pause', () => fbWrap.classList.remove('fb-loop'));
+  fbVideo.addEventListener('error', () => fbWrap.classList.remove('fb-loop'));
+  window.addEventListener('ds-lamp', syncHeroLoop);
+  window.addEventListener('ds-theme', syncHeroLoop);
+  let fbTimer = 0;
+  window.addEventListener('resize', () => { clearTimeout(fbTimer); fbTimer = setTimeout(syncHeroLoop, 150); });
+  if (reduceMotion && reduceMotion.addEventListener) reduceMotion.addEventListener('change', syncHeroLoop);
+  syncHeroLoop();
+}
+

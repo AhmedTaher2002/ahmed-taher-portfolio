@@ -370,6 +370,12 @@ h1,h2,h3,.hero-name,.pbody h3,.svc h3,.step h3,.row-top h3{font-family:var(--dis
 .hero.lamp-off .hero-fallback .fb-d-off{display:block}
 :root[data-theme="light"] .hero.lamp-off .hero-fallback .fb-l{display:none}
 :root[data-theme="light"] .hero.lamp-off .hero-fallback .fb-l-off{display:block}
+/* the same scene as a 12 s loop, for phones where the 3D never runs */
+.hero-fallback .fb-video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+  display:none;background:transparent;
+}
+.hero-fallback.fb-loop .fb-video{display:block}
 .hero.scene-live .hero-fallback{opacity:0}
 /* no live scene: the lamp in the still is the switch, like on desktop */
 .hero:not(.scene-live) .hero-fallback{pointer-events:auto;cursor:pointer}
@@ -382,4 +388,5 @@ h1,h2,h3,.hero-name,.pbody h3,.svc h3,.step h3,.row-top h3{font-family:var(--dis
     mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);
   }
   .hero-fallback img{object-position:50% 18%}
+  .hero-fallback .fb-video{object-position:50% 18%}
 }
