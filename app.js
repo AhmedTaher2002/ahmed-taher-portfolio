@@ -197,7 +197,7 @@ const STATS = [
 
 const PROJECTS = [
   {
-    img: 'assets/shots/live-erpnext.jpg', live: 'https://erp-next-system.vercel.app',
+    img: 'assets/shots/system-erpnext.jpg', live: 'https://erp-next-system.vercel.app',
     stack: ['ASP.NET Core', '.NET 10', 'React 19', 'Vite', 'SignalR'],
     ar: { t: 'نظام ERP لشركات التجارة والتوزيع',
       d: 'مبيعات ومشتريات ومخازن وخزائن وبنوك وشركاء وسواقين ومصروفات ومرتبات وشجرة حسابات وقيود وقوائم مالية، بصلاحيات لكل مستخدم، عربي وإنجليزي. الواجهة React 19 + Vite بتتكلم مع API .NET، والتحديث لحظي بـ SignalR.',
@@ -207,7 +207,7 @@ const PROJECTS = [
       s: 'A running demo build.' }
   },
   {
-    img: 'assets/shots/live-higama.jpg', live: 'https://higamaplatform.com',
+    img: 'assets/shots/system-higama.jpg', live: 'https://higamaplatform.com',
     stack: ['Laravel', 'React', 'TypeScript', 'MySQL'],
     ar: { t: 'منصة حجز لمراكز الحجامة والمساج',
       d: 'منصة واحدة لعدة مراكز: العميل بيختار الخدمة واليوم والميعاد ويحجز، والأدمن بيدير المواعيد والخدمات والأخصائيين والأعمال، والدكتور بيشوف مواعيده ويحدد ساعاته. باك إند Laravel وواجهة React + TypeScript، عربي RTL وموبايل أولاً، ودفع بفودافون كاش مع رفع إثبات التحويل.',
@@ -217,7 +217,7 @@ const PROJECTS = [
       s: 'The live site runs the single-center version; the multi-center build is on staging.' }
   },
   {
-    img: 'assets/shots/live-pharmacy.jpg', live: 'https://pharmacy-ms.runasp.net',
+    img: 'assets/shots/system-pharmacy.jpg', live: 'https://pharmacy-ms.runasp.net',
     stack: ['.NET 10', 'Angular', 'SQL Server'],
     ar: { t: 'نظام إدارة صيدلية',
       d: 'نقطة بيع بالباركود مع اختيار التشغيلات بالأقدم صلاحية، وحماية مخزون ذرّية، وروشتات ومراجعة صيدلي تاني للأدوية الخاضعة للرقابة، وورديات كاشير وتقفيل يومي، ومخزون بيتابع الصلاحية والتالف.',
@@ -227,7 +227,7 @@ const PROJECTS = [
       s: 'The live build is up; access is by user account.' }
   },
   {
-    img: 'assets/shots/live-supermarket.jpg', live: 'https://supermarket-ms.runasp.net',
+    img: 'assets/shots/system-supermarket.jpg', live: 'https://supermarket-ms.runasp.net',
     stack: ['ASP.NET Core', 'Angular', 'Windows POS'],
     ar: { t: 'نظام إدارة سوبر ماركت',
       d: 'كاشير Windows مع داشبورد إدارة Angular، على سيرفر وداتابيز جوّه الفرع، فالبيع مش متوقف على الإنترنت. مخازن متعددة وتيرمينالز كاشير متعددة.',
@@ -237,7 +237,7 @@ const PROJECTS = [
       s: 'The live build is still being set up.' }
   },
   {
-    img: 'assets/shots/fleet-login.png', contain: true, live: 'https://driver-management.pages.dev',
+    img: 'assets/shots/system-fleet.jpg', live: 'https://driver-management.pages.dev',
     stack: ['Flutter', 'Dart', 'Angular'],
     ar: { t: 'إدارة السواقين والعربيات',
       d: 'تطبيق Flutter بثلاث أدوار: سوبر أدمن، صاحب عربيات، وسواق. بيسجل الرحلات والتموينات والمصاريف، وكل دور بيشوف اللي يخصه بس — الصلاحيات ماب واحد بيحكم السايدبار والراوتس والداتا. ومعاه نسخة ويب Angular لنفس المنتج.',
@@ -247,7 +247,7 @@ const PROJECTS = [
       s: 'In development.' }
   },
   {
-    img: null, live: null,
+    img: 'assets/shots/system-contracting.jpg', live: null,
     stack: ['.NET 10', 'Angular', 'PostgreSQL', 'Docker'],
     ar: { t: 'ERP لشركات المقاولات',
       d: 'نظام لإدارة شركات المقاولات بدل الشيتات والسيستم القديم: 26 موديول في مونوليث مودولار، وClean/Hexagonal جوه كل موديول مع اختبارات معمارية بتمنع الكود يخرج عن التصميم. عربي RTL وإنجليزي، 6 ثيمات ودارك/لايت.',
@@ -277,7 +277,7 @@ const PROJECTS = [
       s: 'A team project.' }
   },
   {
-    img: null, live: null,
+    img: 'assets/shots/system-quiz.jpg', live: null,
     stack: ['.NET 8', 'MediatR', 'JWT', 'EF Core'],
     ar: { t: 'نظام امتحانات أونلاين',
       d: 'API على .NET 8 بـ Clean Architecture وVertical Slices: دخول بـ ASP.NET Identity وJWT، وإدارة أدوار، ودبلومات، ومحرك امتحانات بيحسب المحاولات والنتائج، ولوحة للطالب. CQRS بـ MediatR وFluentValidation للتحقق.',
