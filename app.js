@@ -267,7 +267,7 @@ const PROJECTS = [
       s: 'A team project.' }
   },
   {
-    img: null, live: null,
+    img: 'assets/shots/system-hotel.jpg', live: null,
     stack: ['ASP.NET Core', 'EF Core'],
     ar: { t: 'نظام حجز فنادق',
       d: 'نظام بـ ASP.NET Core مقسّم على طبقات منفصلة (Domain وPersistence وServices وPresentation): إدارة الغرف وتوفرها، والحجوزات وبيانات النزلاء، وشاشات ويب للحجز والمتابعة.',
