@@ -257,7 +257,7 @@ const PROJECTS = [
       s: 'A private demo build, not on a public link.' }
   },
   {
-    img: null, live: null,
+    img: 'assets/shots/system-fitness.jpg', live: null,
     stack: ['.NET 8', 'RabbitMQ', 'Docker', 'EF Core', 'DDD'],
     ar: { t: 'منصة لياقة بميكروسرفسز',
       d: 'ثمانية خدمات وAPI Gateway: دخول وبروفايل وتمارين وتغذية وتقدّم وكوتش ذكي وإشعارات، كل خدمة بداتابيز لوحدها والتواصل بينهم بأحداث على RabbitMQ. .NET 8 مع EF Core وCQRS بـ MediatR وDDD، وكله متشغّل بـ Docker Compose.',
@@ -267,7 +267,7 @@ const PROJECTS = [
       s: 'A team project.' }
   },
   {
-    img: 'assets/shots/system-hotel.jpg', live: null,
+    img: 'assets/shots/system-hotel-api.jpg', live: null,
     stack: ['ASP.NET Core', 'EF Core'],
     ar: { t: 'نظام حجز فنادق',
       d: 'نظام بـ ASP.NET Core مقسّم على طبقات منفصلة (Domain وPersistence وServices وPresentation): إدارة الغرف وتوفرها، والحجوزات وبيانات النزلاء، وشاشات ويب للحجز والمتابعة.',
@@ -277,7 +277,7 @@ const PROJECTS = [
       s: 'A team project.' }
   },
   {
-    img: 'assets/shots/system-quiz.jpg', live: null,
+    img: 'assets/shots/system-quiz-api.jpg', live: null,
     stack: ['.NET 8', 'MediatR', 'JWT', 'EF Core'],
     ar: { t: 'نظام امتحانات أونلاين',
       d: 'API على .NET 8 بـ Clean Architecture وVertical Slices: دخول بـ ASP.NET Identity وJWT، وإدارة أدوار، ودبلومات، ومحرك امتحانات بيحسب المحاولات والنتائج، ولوحة للطالب. CQRS بـ MediatR وFluentValidation للتحقق.',
