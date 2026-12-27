@@ -48,6 +48,7 @@ const T = {
     foot_line: 'مطوّر Full-Stack — أنظمة إدارة وERP ونقاط بيع ومنصات حجز، عربي وإنجليزي.',
     foot_city: 'القاهرة، مصر', foot_note: 'Full-Stack Developer',
     live: 'افتح النظام', hint: 'اضغط للتفاصيل',
+    demo: 'دخول تجريبي', demo_u: 'المستخدم', demo_p: 'كلمة المرور',
     title: 'أحمد طاهر — Full-Stack Developer',
     desc: 'أحمد طاهر — مطوّر Full-Stack من القاهرة. .NET و Angular و React و Flutter. أنظمة ERP ونقاط بيع ومنصات حجز وإدارة أسطول.'
   },
@@ -94,6 +95,7 @@ const T = {
     foot_line: 'Full-stack developer — management systems, ERP, point of sale and booking platforms, Arabic and English.',
     foot_city: 'Cairo, Egypt', foot_note: 'Full-stack developer',
     live: 'Open the system', hint: 'Tap for details',
+    demo: 'Demo login', demo_u: 'User', demo_p: 'Password',
     title: 'Ahmed Taher — Full-stack developer',
     desc: 'Ahmed Taher — full-stack developer in Cairo. .NET, Angular, React and Flutter. ERP, point of sale, booking and fleet systems.'
   }
@@ -218,23 +220,25 @@ const PROJECTS = [
   },
   {
     img: 'assets/shots/system-pharmacy.jpg', live: 'https://pharmacy-ms.runasp.net',
+    demo: { u: 'admin@admin.com', p: 'P@ssword#123' },
     stack: ['.NET 10', 'Angular', 'SQL Server'],
     ar: { t: 'نظام إدارة صيدلية',
       d: 'نقطة بيع بالباركود مع اختيار التشغيلات بالأقدم صلاحية، وحماية مخزون ذرّية، وروشتات ومراجعة صيدلي تاني للأدوية الخاضعة للرقابة، وورديات كاشير وتقفيل يومي، ومخزون بيتابع الصلاحية والتالف.',
-      s: 'نسخة حية شغالة، الدخول بحساب مستخدم.' },
+      s: 'نسخة حية شغالة، والدخول بحساب تجريبي.' },
     en: { t: 'Pharmacy management system',
       d: 'Barcode point of sale that picks batches first-expiry-first-out, an atomic stock guard, prescriptions with a second-pharmacist review for controlled medicines, cashier shifts with daily closing, and stock that tracks expiry and damage.',
-      s: 'The live build is up; access is by user account.' }
+      s: 'The live build is up; sign in with the demo account.' }
   },
   {
     img: 'assets/shots/system-supermarket.jpg', live: 'https://supermarket-ms.runasp.net',
+    demo: { u: 'super@admin.com', p: 'P@ssword#123' },
     stack: ['ASP.NET Core', 'Angular', 'Windows POS'],
     ar: { t: 'نظام إدارة سوبر ماركت',
       d: 'كاشير Windows مع داشبورد إدارة Angular، على سيرفر وداتابيز جوّه الفرع، فالبيع مش متوقف على الإنترنت. مخازن متعددة وتيرمينالز كاشير متعددة.',
-      s: 'النسخة الحية لسه بتتظبط.' },
+      s: 'نسخة حية شغالة، والدخول بحساب تجريبي.' },
     en: { t: 'Supermarket management system',
       d: 'A Windows cashier with an Angular management dashboard, running on a server and database inside the store so selling never depends on the internet. Several warehouses and several cashier terminals.',
-      s: 'The live build is still being set up.' }
+      s: 'Live build; sign in with the demo account.' }
   },
   {
     img: 'assets/shots/system-fleet.jpg', live: 'https://driver-management.pages.dev',
@@ -247,14 +251,15 @@ const PROJECTS = [
       s: 'In development.' }
   },
   {
-    img: 'assets/shots/system-contracting.jpg', live: null,
+    img: 'assets/shots/system-contracting.jpg', live: 'https://contract-system.runasp.net',
+    demo: { u: 'admin@admin.com', p: 'P@ssword#123' },
     stack: ['.NET 10', 'Angular', 'PostgreSQL', 'Docker'],
     ar: { t: 'ERP لشركات المقاولات',
       d: 'نظام لإدارة شركات المقاولات بدل الشيتات والسيستم القديم: 26 موديول في مونوليث مودولار، وClean/Hexagonal جوه كل موديول مع اختبارات معمارية بتمنع الكود يخرج عن التصميم. عربي RTL وإنجليزي، 6 ثيمات ودارك/لايت.',
-      s: 'نسخة تجريبية خاصة، مش متاحة على لينك عام.' },
+      s: 'نسخة حية شغالة، والدخول بحساب تجريبي.' },
     en: { t: 'ERP for contracting companies',
       d: 'A system for contracting companies to replace spreadsheets and a legacy accounting package: 26 modules in a modular monolith, Clean/Hexagonal inside each module, with architecture tests that keep the code inside the design. Arabic RTL and English, six themes, light and dark.',
-      s: 'A private demo build, not on a public link.' }
+      s: 'Live build; sign in with the demo account.' }
   },
   {
     img: 'assets/shots/system-fitness.jpg', live: null,
@@ -420,6 +425,7 @@ function renderProjects(l) {
             ${p.live ? `<a class="pact live" href="${p.live}" target="_blank" rel="noopener">${esc(T[l].live)}</a>` : ''}
             <span class="hint">${esc(T[l].hint)}</span>
           </div>
+          ${p.demo ? `<div class="pdemo"><b>${esc(T[l].demo)}</b><span>${esc(T[l].demo_u)} <code>${esc(p.demo.u)}</code></span><span>${esc(T[l].demo_p)} <code>${esc(p.demo.p)}</code></span></div>` : ''}
         </div>
       </div>
     </article>`;
