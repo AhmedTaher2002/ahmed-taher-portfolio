@@ -22,16 +22,16 @@ const T = {
     nav_ai: 'طريقة الشغل مع AI',
     nav_process: 'التنفيذ',
     nav_about: 'نبذة', nav_stack: 'الستاك', nav_projects: 'المشاريع', nav_process: 'التنفيذ', nav_contact: 'تواصل',
-    eyebrow: 'القاهرة · Full-Stack Developer',
-    hero_index: 'بورتفوليو — 2026', hero_name_ar: 'أحمد طاهر', hero_role: 'مهندس Full-Stack — React و Flutter و .NET', hero_meta: 'React · Flutter · .NET · AI agents',
-    h1: 'ببني الأنظمة اللي <span class="hl">الشركات بتشتغل عليها</span> كل يوم',
-    lead: 'React و Flutter في الواجهة والموبايل، .NET على السيرفر، وAI agents في اللوب — والمراجعة النهائية عليّا قبل أي تسليم.',
-    cta1: 'شوف المشاريع', cta2: 'طريقة شغلي',
+    eyebrow: 'القاهرة · أنظمة إدارة عربية',
+    hero_index: 'بورتفوليو — 2026', hero_name_ar: 'أحمد طاهر', hero_role: 'مهندس Full-Stack — أنظمة إدارة لمستخدمين عرب', hero_meta: 'React · Flutter · .NET · AI agents',
+    h1: 'ببني <span class="hl">أنظمة إدارة عربية</span>: نقاط بيع، صيدليات، وحجوزات',
+    lead: 'أنظمة إدارة لمستخدمين عرب: نقاط بيع، صيدلية، حجوزات، وERP. كل نظام في الصفحة دي شغال — افتحه وجرّب الدخول التجريبي.',
+    cta1: 'افتح الأنظمة', cta2: 'طريقة شغلي',
     trust1: '.NET · Angular · React · Flutter', trust2: 'عربي وإنجليزي',
     about_kicker: 'نبذة', about_title: 'عني',
-    about_p1: 'أنا أحمد طاهر، مهندس Full-Stack من القاهرة. أكتر شغلي React و Flutter، ومعاهم .NET و SQL على السيرفر. اتخرجت سنة 2024، ومن ساعتها وأنا ببني أنظمة كاملة بتشتغل فعلاً: ERP، نقاط بيع، منصات حجز، وإدارة أسطول.',
+    about_p1: 'أنا أحمد طاهر، مطوّر .NET من القاهرة. ببني أنظمة إدارة لمستخدمين عرب من الأول للآخر: الداتابيز، والـAPI، والواجهة. الشغالين دلوقتي: نظام صيدلية، كاشير سوبر ماركت، ERP مقاولات، ومنصة حجوزات — كروت الأنظمة تحت بتفتحهم بدخول تجريبي.',
     about_p2: 'بشتغل مع AI agents بشكل معلن. هما بيقروا الكود، وبيخططوا، وبيكتبوا جزء كبير من النسخة الأولى والتوثيق والاختبارات. القرار المعماري والمراجعة والاختبار عليّا أنا. السرعة من الأدوات، والقرار والمسؤولية عليّا.',
-    about_p3: 'البيزنس الأول: مين بيستخدم النظام، وإيه اللي بيوقف شغله، وإيه الأرقام اللي بيتحاسب عليها. وبعدين الكود، عربي وإنجليزي، ويب وموبايل.',
+    about_p3: 'البيزنس الأول: مين بيستخدم النظام، وإيه اللي بيوقف شغله، وإيه الأرقام اللي بيتحاسب عليها. وبعدين الكود، عربي وإنجليزي، ويب وموبايل. ومش لكل حد: لو بتدور على أرخص عرض، أو على شغل بيزيد من غير سعر جديد، أنا مش المطوّر اللي بتدور عليه.',
     stack_kicker: 'الستاك', stack_title: 'اللي بشتغل بيه', stack_sub: 'كل حاجة هنا مستخدمة في مشروع شغال، مش قايمة على ورق.',
     projects_kicker: 'المشاريع', projects_title: 'أنظمة بنيتها',
     projects_sub: 'أنظمة شغالة فعلاً. الصور من نسخ حقيقية، والبيانات في بعضها تجريبية.',
@@ -39,7 +39,7 @@ const T = {
     repo_note: 'باقي المستودعات على <a href="https://github.com/AhmedTaher2002" target="_blank" rel="noopener">GitHub</a>.',
     process_kicker: 'التنفيذ', process_title: 'بشتغل إزاي', process_sub: 'من أول جلسة لحد ما النظام يشتغل عندك، خطوة بخطوة.',
     faq_kicker: 'أسئلة', faq_title: 'أسئلة بتتكرر', faq_sub: 'أربع حاجات بيتسألوا في أول كل شغل.',
-    contact_kicker: 'تواصل', contact_title: 'كلّمني', contact_sub: 'واتساب أسرع حاجة. ولو حابب اكتب الشغل في الفورم وابعته جاهز.',
+    contact_kicker: 'تواصل', contact_title: 'كلّمني', contact_sub: 'ابعتلي رسالة واحدة: النظام المفروض يعمل إيه، وإيه اللي واقف دلوقتي. وأنا برد عليك باللي محتاجه وبياخد كام.',
     c_wa: 'واتساب · الرقم ١', c_phone2: 'تليفون · الرقم ٢', c_company: 'الشركة', c_mail: 'إيميل', c_mail1: 'إيميل ١', c_mail2: 'إيميل ٢',
     f_name: 'الاسم', f_name_ph: 'اسمك', f_kind: 'نوع الشغل', f_msg: 'عايز إيه؟',
     f_msg_ph: 'سطر أو اتنين عن الشغل', f_send: 'ابعت على واتساب',
@@ -49,8 +49,10 @@ const T = {
     foot_city: 'القاهرة، مصر', foot_note: 'Full-Stack Developer',
     live: 'افتح النظام', hint: 'اضغط للتفاصيل',
     demo: 'دخول تجريبي', demo_u: 'المستخدم', demo_p: 'كلمة المرور',
-    title: 'أحمد طاهر — Full-Stack Developer',
-    desc: 'أحمد طاهر — مطوّر Full-Stack من القاهرة. .NET و Angular و React و Flutter. أنظمة ERP ونقاط بيع ومنصات حجز وإدارة أسطول.'
+    direct: 'دوسة واحدة تفتح لوحة التحكم على طول، من غير ما تكتب حاجة.',
+    demoBtn: 'افتح الديمو ⚡',
+    title: 'أحمد طاهر — أنظمة إدارة عربية على .NET',
+    desc: 'أحمد طاهر — مطوّر .NET من القاهرة، بيبني أنظمة إدارة لمستخدمين عرب: نقاط بيع، صيدلية، حجوزات، وERP. كل نظام على الموقع شغال، وبدخول تجريبي.'
   },
   en: {
     team_kicker: 'Team', team_title: 'The people who build these systems', team_sub: 'Everyone here owns a part that actually runs: the code, the interface, the data and the deploy.',
@@ -69,16 +71,16 @@ const T = {
     ai_step4_d: 'You get readable code, a README that explains it, and a system I have watched work. Not a demo.',
     nav_ai: 'How I work',
     nav_about: 'About', nav_stack: 'Stack', nav_projects: 'Projects', nav_process: 'Process', nav_contact: 'Contact',
-    eyebrow: 'Cairo · Full-stack developer',
-    hero_index: 'Portfolio — 2026', hero_name_ar: 'أحمد طاهر', hero_role: 'Full-stack engineer, React, Flutter and .NET', hero_meta: 'React · Flutter · .NET · AI agents',
-    h1: 'I build the systems <span class="hl">businesses run on</span> every day',
-    lead: 'React and Flutter on the front and in mobile, .NET on the server, AI agents in the loop, and a human review before anything ships.',
-    cta1: 'See the projects', cta2: 'How I work',
+    eyebrow: 'Cairo · Business systems, .NET',
+    hero_index: 'Portfolio — 2026', hero_name_ar: 'أحمد طاهر', hero_role: 'Full-stack engineer — Arabic-first business systems', hero_meta: 'React · Flutter · .NET · AI agents',
+    h1: 'I build <span class="hl">Arabic-first business systems</span>: POS, pharmacy, bookings',
+    lead: 'Business systems for Arabic-speaking users: POS, pharmacy, bookings and ERP. Every one on this page is live — open it and use the demo login.',
+    cta1: 'Open the systems', cta2: 'How I work',
     trust1: '.NET · Angular · React · Flutter', trust2: 'Arabic and English',
     about_kicker: 'About', about_title: 'About me',
-    about_p1: "I'm Ahmed Taher, a full-stack software engineer in Cairo. My base is .NET and Angular, with React and Flutter when a project calls for them. I graduated in 2024, and since then I have been building complete systems that people actually run: ERP, point of sale, booking platforms and fleet management.",
+    about_p1: "I'm Ahmed Taher, a .NET developer in Cairo. I build business systems for Arabic-speaking users end to end: the database, the API and the interface. The ones running now are a pharmacy system, a supermarket POS, a contracting ERP and a booking platform — the system cards below open each of them with a demo login.",
     about_p2: 'I build with AI agents, openly. They read the codebase, draft the plan, and write a large part of the first pass, the docs and the tests. I decide the architecture, review every change and test the system until it behaves. Speed comes from the tools, judgement and responsibility stay with me.',
-    about_p3: 'Business first, always: who uses the system, what stops their work, and which numbers they are judged on. Then the code, in Arabic and English, on the web and on mobile.',
+    about_p3: 'Business first, always: who uses the system, what stops their work, and which numbers they are judged on. Then the code, in Arabic and English, on the web and on mobile. It is not for everyone: if you want the cheapest bid, or a scope that grows without a new price, I am the wrong developer.',
     stack_kicker: 'Stack', stack_title: 'What I work with', stack_sub: 'Everything here is used in a system that is running, not a list on paper.',
     projects_kicker: 'Projects', projects_title: 'Systems I built',
     projects_sub: 'Systems that are actually running. Images come from real builds; some carry demo data.',
@@ -86,7 +88,7 @@ const T = {
     repo_note: 'The rest of the repositories are on <a href="https://github.com/AhmedTaher2002" target="_blank" rel="noopener">GitHub</a>.',
     process_kicker: 'Delivery', process_title: 'How I work', process_sub: 'From the first session until the system is running on your side, step by step.',
     faq_kicker: 'FAQ', faq_title: 'Questions I get', faq_sub: 'Four things that come up at the start of every job.',
-    contact_kicker: 'Contact', contact_title: 'Talk to me', contact_sub: 'WhatsApp is fastest. Or write the job in the form and send it ready to go.',
+    contact_kicker: 'Contact', contact_title: 'Talk to me', contact_sub: 'Send me one message: what the system has to do, and what is stuck today. I answer with what it takes and how long it runs.',
     c_wa: 'WhatsApp · number 1', c_phone2: 'Phone · number 2', c_company: 'Company', c_mail: 'Email', c_mail1: 'Email 1', c_mail2: 'Email 2',
     f_name: 'Name', f_name_ph: 'Your name', f_kind: 'Type of work', f_msg: 'What do you need?',
     f_msg_ph: 'A line or two about the job', f_send: 'Send on WhatsApp',
@@ -96,8 +98,10 @@ const T = {
     foot_city: 'Cairo, Egypt', foot_note: 'Full-stack developer',
     live: 'Open the system', hint: 'Tap for details',
     demo: 'Demo login', demo_u: 'User', demo_p: 'Password',
-    title: 'Ahmed Taher — Full-stack developer',
-    desc: 'Ahmed Taher — full-stack developer in Cairo. .NET, Angular, React and Flutter. ERP, point of sale, booking and fleet systems.'
+    direct: 'One click opens the dashboard, nothing to type.',
+    demoBtn: 'Open the demo ⚡',
+    title: 'Ahmed Taher — Arabic-first business systems on .NET',
+    desc: 'Ahmed Taher builds Arabic-first business systems on .NET: point of sale, pharmacy, bookings and ERP. Every system on the site is live, with a demo login.'
   }
 };
 
@@ -199,7 +203,8 @@ const STATS = [
 
 const PROJECTS = [
   {
-    img: 'assets/shots/system-erpnext.jpg', live: 'https://erp-next-system.vercel.app',
+    img: 'assets/shots/system-erpnext.jpg', live: 'https://erp-next-system.vercel.app/demo.html', direct: true,
+    shots: ['assets/shots/erp-dash.jpg', 'assets/shots/system-erpnext.jpg'],
     stack: ['ASP.NET Core', '.NET 10', 'React 19', 'Vite', 'SignalR'],
     ar: { t: 'نظام ERP لشركات التجارة والتوزيع',
       d: 'مبيعات ومشتريات ومخازن وخزائن وبنوك وشركاء وسواقين ومصروفات ومرتبات وشجرة حسابات وقيود وقوائم مالية، بصلاحيات لكل مستخدم، عربي وإنجليزي. الواجهة React 19 + Vite بتتكلم مع API .NET، والتحديث لحظي بـ SignalR.',
@@ -219,7 +224,8 @@ const PROJECTS = [
       s: 'The live site runs the single-center version; the multi-center build is on staging.' }
   },
   {
-    img: 'assets/shots/system-pharmacy.jpg', live: 'https://pharmacy-ms.runasp.net',
+    img: 'assets/shots/system-pharmacy.jpg', live: 'https://pharmacy-ms.runasp.net/demo.html', direct: true,
+    shots: ['assets/shots/ph-dash.jpg', 'assets/shots/ph-pos.jpg', 'assets/shots/ph-inv.jpg'],
     demo: { u: 'admin@admin.com', p: 'P@ssword#123' },
     stack: ['.NET 10', 'Angular', 'SQL Server'],
     ar: { t: 'نظام إدارة صيدلية',
@@ -230,7 +236,8 @@ const PROJECTS = [
       s: 'The live build is up; sign in with the demo account.' }
   },
   {
-    img: 'assets/shots/system-supermarket.jpg', live: 'https://supermarket-ms.runasp.net',
+    img: 'assets/shots/system-supermarket.jpg', live: 'https://supermarket-ms.runasp.net/demo.html', direct: true,
+    shots: ['assets/shots/sm-home.jpg', 'assets/shots/sm-pos.jpg', 'assets/shots/sm-prod.jpg'],
     demo: { u: 'super@admin.com', p: 'P@ssword#123' },
     stack: ['ASP.NET Core', 'Angular', 'Windows POS'],
     ar: { t: 'نظام إدارة سوبر ماركت',
@@ -241,7 +248,7 @@ const PROJECTS = [
       s: 'Live build; sign in with the demo account.' }
   },
   {
-    img: 'assets/shots/system-fleet.jpg', live: 'https://driver-management.pages.dev',
+    img: 'assets/shots/system-fleet.jpg', live: 'https://driver-management.pages.dev/demo', direct: true,
     stack: ['Flutter', 'Dart', 'Angular'],
     ar: { t: 'إدارة السواقين والعربيات',
       d: 'تطبيق Flutter بثلاث أدوار: سوبر أدمن، صاحب عربيات، وسواق. بيسجل الرحلات والتموينات والمصاريف، وكل دور بيشوف اللي يخصه بس — الصلاحيات ماب واحد بيحكم السايدبار والراوتس والداتا. ومعاه نسخة ويب Angular لنفس المنتج.',
@@ -251,7 +258,8 @@ const PROJECTS = [
       s: 'In development.' }
   },
   {
-    img: 'assets/shots/system-contracting.jpg', live: 'https://contract-system.runasp.net',
+    img: 'assets/shots/system-contracting.jpg', live: 'https://contract-system.runasp.net/demo.html', direct: true,
+    shots: ['assets/shots/ct-home.jpg', 'assets/shots/ct-proj.jpg', 'assets/shots/ct-cont.jpg'],
     demo: { u: 'admin@admin.com', p: 'P@ssword#123' },
     stack: ['.NET 10', 'Angular', 'PostgreSQL', 'Docker'],
     ar: { t: 'ERP لشركات المقاولات',
@@ -402,9 +410,11 @@ function renderStack(l) {
 function renderProjects(l) {
   document.getElementById('proj-grid').innerHTML = PROJECTS.map((p, i) => {
     const x = p[l];
-    const shot = p.img
-      ? `<img src="${p.img}" alt="${esc(x.t)}" loading="lazy">`
-      : `<div class="ph">${esc(x.t)}</div>`;
+    const gallery = (p.shots && p.shots.length > 1)
+      ? `<img class="pmain" src="${p.shots[0]}" alt="${esc(x.t)}" loading="lazy">
+         <div class="pthumbs">${p.shots.map((src, k) => `<button type="button" class="pthumb${k === 0 ? ' on' : ''}" data-src="${src}" aria-label="${esc(x.t)} ${k + 1}"><img src="${src}" alt="" loading="lazy"></button>`).join('')}</div>`
+      : (p.img ? `<img src="${p.img}" alt="${esc(x.t)}" loading="lazy">` : `<div class="ph">${esc(x.t)}</div>`);
+    const shot = gallery;
     const tags = p.stack.length ? `<div class="ptags">${p.stack.map((s) => `<span>${esc(s)}</span>`).join('')}</div>` : '';
     const bodyTags = p.stack.length ? `<div class="ptags">${p.stack.map((s) => `<span>${esc(s)}</span>`).join('')}</div>` : '';
     return `
@@ -422,14 +432,28 @@ function renderProjects(l) {
           ${x.s ? `<div class="pstatus">${esc(x.s)}</div>` : ''}
           <div class="pacts">
             ${bodyTags}
-            ${p.live ? `<a class="pact live" href="${p.live}" target="_blank" rel="noopener">${esc(T[l].live)}</a>` : ''}
+            ${p.live ? `<a class="pact live" href="${p.live}" target="_blank" rel="noopener">${esc(p.direct ? T[l].demoBtn : T[l].live)}</a>` : ''}
             <span class="hint">${esc(T[l].hint)}</span>
           </div>
+          ${p.direct ? `<div class="pdirect">${esc(T[l].direct)}</div>` : ''}
           ${p.demo ? `<div class="pdemo"><b>${esc(T[l].demo)}</b><span>${esc(T[l].demo_u)} <code>${esc(p.demo.u)}</code></span><span>${esc(T[l].demo_p)} <code>${esc(p.demo.p)}</code></span></div>` : ''}
         </div>
       </div>
     </article>`;
   }).join('');
+  initThumbs();
+}
+
+function initThumbs() {
+  document.querySelectorAll('.pshot .pthumbs').forEach((strip) => {
+    strip.addEventListener('click', (e) => {
+      const btn = e.target.closest('.pthumb');
+      if (!btn) return;
+      const img = strip.parentElement.querySelector('.pmain');
+      if (img && btn.dataset.src) img.src = btn.dataset.src;
+      strip.querySelectorAll('.pthumb').forEach((b) => b.classList.toggle('on', b === btn));
+    });
+  });
 }
 
 function renderArchive(l) {

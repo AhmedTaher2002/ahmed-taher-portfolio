@@ -336,3 +336,16 @@ html[lang="ar"] .foot-h{font-family:"Readex Pro",sans-serif;letter-spacing:norma
 @media(max-width:900px){.about-text{max-width:none}}
 .social .sval{overflow-wrap:anywhere}
 @media(min-width:1100px){.socials{grid-template-columns:repeat(3,1fr)}}
+
+/* project card gallery: main screen plus thumbnails of the other screens */
+.pthumbs{position:absolute;right:10px;bottom:10px;display:inline-flex;gap:6px;z-index:4;
+  padding:6px;border-radius:11px;background:rgba(10,16,28,.62);backdrop-filter:blur(6px);
+  box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.pthumb{width:58px;height:35px;padding:0;border-radius:6px;overflow:hidden;cursor:pointer;
+  border:1px solid rgba(255,255,255,.28);background:#0b1220;opacity:.78;
+  transition:opacity .2s,border-color .2s,box-shadow .2s,transform .2s}
+.pthumb img{width:100%;height:100%;object-fit:cover;object-position:top center;transform:none!important}
+.pthumb:hover{opacity:1;transform:translateY(-1px)}
+.pthumb.on{opacity:1;border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 55%,transparent)}
+.pcard:hover .pthumb img,.pcard.open .pthumb img{transform:none!important}
+@media(max-width:520px){.pthumb{width:48px;height:30px}}
